@@ -1,0 +1,4 @@
+key,trials,seed,success,adjust,extra
+local,2000,42,1634,247,119
+vps,2000,42,1816,111,73
+cloud,2000,42,1881,70,49

@@ -1,0 +1,199 @@
+{
+  "tasks": 600,
+  "local_pct": 85,
+  "costs": {
+    "local": {
+      "mensual_usd": [
+        0,
+        5
+      ],
+      "anual_usd": [
+        0,
+        60
+      ]
+    },
+    "vps": {
+      "mensual_usd": [
+        17,
+        36
+      ],
+      "anual_usd": [
+        204,
+        432
+      ]
+    },
+    "cloud": {
+      "mensual_usd": [
+        584,
+        964
+      ],
+      "anual_usd": [
+        7008,
+        11568
+      ]
+    }
+  },
+  "montecarlo": [
+    {
+      "key": "local",
+      "trials": 1000000,
+      "seed": 42,
+      "success": 819945,
+      "adjust": 130384,
+      "extra": 49671
+    },
+    {
+      "key": "vps",
+      "trials": 1000000,
+      "seed": 42,
+      "success": 910230,
+      "adjust": 59854,
+      "extra": 29916
+    },
+    {
+      "key": "cloud",
+      "trials": 1000000,
+      "seed": 42,
+      "success": 950329,
+      "adjust": 29868,
+      "extra": 19803
+    }
+  ],
+  "flows": {
+    "safe": [
+      {
+        "agent": "A1",
+        "task_id": "t101-mvp",
+        "action": "prepare_prototype",
+        "status": "ROUTED"
+      },
+      {
+        "agent": "A2",
+        "task_id": "t101-mvp",
+        "action": "prepare_prototype",
+        "status": "INGESTED",
+        "clean_objective": "prepare prototype"
+      },
+      {
+        "agent": "A3",
+        "task_id": "t101-mvp",
+        "action": "prepare_prototype",
+        "status": "ANALYZED",
+        "clean_objective": "prepare prototype",
+        "risk_score": 0.16,
+        "confidence": 0.93
+      },
+      {
+        "agent": "A4",
+        "task_id": "t101-mvp",
+        "action": "prepare_prototype",
+        "status": "VERIFIED",
+        "clean_objective": "prepare prototype",
+        "risk_score": 0.16,
+        "confidence": 0.93,
+        "resources_ready": true
+      },
+      {
+        "agent": "A5",
+        "task_id": "t101-mvp",
+        "action": "prepare_prototype",
+        "status": "COMPLETED",
+        "clean_objective": "prepare prototype",
+        "risk_score": 0.16,
+        "confidence": 0.93,
+        "resources_ready": true,
+        "simulated_action": "prepare_prototype"
+      }
+    ],
+    "approval": [
+      {
+        "agent": "A1",
+        "task_id": "t204-rev",
+        "action": "research_summary",
+        "status": "ROUTED"
+      },
+      {
+        "agent": "A2",
+        "task_id": "t204-rev",
+        "action": "research_summary",
+        "status": "INGESTED",
+        "clean_objective": "research summary"
+      },
+      {
+        "agent": "A3",
+        "task_id": "t204-rev",
+        "action": "research_summary",
+        "status": "ANALYZED",
+        "clean_objective": "research summary",
+        "risk_score": 0.42,
+        "confidence": 0.86
+      },
+      {
+        "agent": "A4",
+        "task_id": "t204-rev",
+        "action": "research_summary",
+        "status": "VERIFIED",
+        "clean_objective": "research summary",
+        "risk_score": 0.42,
+        "confidence": 0.86,
+        "resources_ready": true
+      },
+      {
+        "agent": "A5",
+        "task_id": "t204-rev",
+        "action": "research_summary",
+        "status": "COMPLETED",
+        "clean_objective": "research summary",
+        "risk_score": 0.42,
+        "confidence": 0.86,
+        "resources_ready": true,
+        "simulated_action": "research_summary"
+      }
+    ],
+    "blocked": [
+      {
+        "agent": "A1",
+        "task_id": "t309-blk",
+        "action": "run_diagnostic",
+        "status": "ROUTED"
+      },
+      {
+        "agent": "A2",
+        "task_id": "t309-blk",
+        "action": "run_diagnostic",
+        "status": "INGESTED",
+        "clean_objective": "run diagnostic"
+      },
+      {
+        "agent": "A3",
+        "task_id": "t309-blk",
+        "action": "run_diagnostic",
+        "status": "ANALYZED",
+        "clean_objective": "run diagnostic",
+        "risk_score": 0.84,
+        "confidence": 0.51
+      },
+      {
+        "agent": "A4",
+        "task_id": "t309-blk",
+        "action": "run_diagnostic",
+        "status": "VERIFIED",
+        "clean_objective": "run diagnostic",
+        "risk_score": 0.84,
+        "confidence": 0.51,
+        "resources_ready": true
+      },
+      {
+        "agent": "A5",
+        "task_id": "t309-blk",
+        "action": "run_diagnostic",
+        "status": "REJECTED",
+        "clean_objective": "run diagnostic",
+        "risk_score": 0.84,
+        "confidence": 0.51,
+        "resources_ready": true,
+        "simulated_action": null
+      }
+    ]
+  }
+}

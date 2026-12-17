@@ -1,0 +1,2825 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejército de Agentes · Presentación Visual para Manny Mac</title>
+  <style>
+    /* =====================================================================
+       TEDS V2.0 DESIGN TOKENS + NEUROMORPHISM & ETHEREAL MILITARY PALETTE
+       ===================================================================== */
+    :root {
+      /* TEDS V2.0 Core Tokens */
+      --teds-bg: #DCE3D7;
+      --teds-surface: #E3EAE0;
+      --teds-surface-elevated: #EAF0E7;
+      --teds-surface-recessed: #CFD8C9;
+      --teds-ink: #162219;
+      --teds-ink-secondary: #394D3F;
+      --teds-ink-muted: #5A7060;
+      --teds-accent: #107C63;
+      --teds-accent-olive: #3F5E38;
+      --teds-accent-sage: #6B8A63;
+      --teds-accent-amber: #9E6B24;
+      --teds-border: rgba(54, 77, 56, 0.16);
+      --teds-radius: 20px;
+      --teds-radius-sm: 12px;
+      --teds-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --teds-font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      /* Neuromorphic + Ethereal Shadows */
+      --neu-light: rgba(255, 255, 255, 0.78);
+      --neu-dark: rgba(58, 78, 61, 0.24);
+      --neu-raised:
+        8px 8px 18px var(--neu-dark),
+        -8px -8px 18px var(--neu-light),
+        0 0 24px rgba(16, 124, 99, 0.08);
+      --neu-raised-sm:
+        5px 5px 12px var(--neu-dark),
+        -5px -5px 12px var(--neu-light);
+      --neu-inset:
+        inset 5px 5px 11px rgba(58, 78, 61, 0.22),
+        inset -5px -5px 11px rgba(255, 255, 255, 0.72);
+      --ethereal-glow:
+        0 0 0 1.5px rgba(16, 124, 99, 0.42),
+        0 0 26px rgba(16, 124, 99, 0.24),
+        6px 6px 16px var(--neu-dark),
+        -6px -6px 16px var(--neu-light);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--teds-font-sans);
+      color: var(--teds-ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(16, 124, 99, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 88% 14%, rgba(63, 94, 56, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 50% 95%, rgba(138, 177, 148, 0.25) 0%, transparent 50%),
+        var(--teds-bg);
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Capa etérea sutil de resplandor ambiental */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(600px circle at var(--glow-x, 30%) var(--glow-y, 20%), rgba(16, 124, 99, 0.09), transparent 65%);
+      z-index: 0;
+      transition: background 0.25s ease;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+
+    @media (min-width: 768px) {
+      .app-shell {
+        padding: 2rem 1.75rem 3.5rem;
+      }
+    }
+
+    /* Superficies Neuromórficas */
+    .neu-surface {
+      background: linear-gradient(145deg, var(--teds-surface-elevated), var(--teds-surface));
+      border-radius: var(--teds-radius);
+      box-shadow: var(--neu-raised);
+      border: 1px solid var(--teds-border);
+    }
+
+    .neu-card {
+      background: linear-gradient(145deg, var(--teds-surface-elevated), var(--teds-surface));
+      border-radius: var(--teds-radius-sm);
+      box-shadow: var(--neu-raised-sm);
+      border: 1px solid var(--teds-border);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .neu-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .neu-card.is-selected {
+      box-shadow: var(--ethereal-glow);
+      border-color: rgba(16, 124, 99, 0.55);
+    }
+
+    .neu-well {
+      background: var(--teds-surface-recessed);
+      border-radius: var(--teds-radius-sm);
+      box-shadow: var(--neu-inset);
+      border: 1px solid rgba(54, 77, 56, 0.12);
+    }
+
+    /* Jerarquía Obligatoria: Explicación Sencilla Primero + Tecnicismo Debajo */
+    .plain-text {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--teds-ink);
+      line-height: 1.45;
+    }
+
+    .plain-text-sm {
+      margin: 0;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--teds-ink-secondary);
+      line-height: 1.42;
+    }
+
+    .tech-note {
+      margin-top: 0.5rem;
+      padding: 0.42rem 0.65rem;
+      border-radius: 10px;
+      background: rgba(63, 94, 56, 0.08);
+      border-left: 3px solid var(--teds-accent);
+      font-size: 0.72rem;
+      color: var(--teds-ink-muted);
+      line-height: 1.35;
+    }
+
+    .tech-badge {
+      display: inline-block;
+      font-family: var(--teds-font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--teds-accent);
+      background: rgba(16, 124, 99, 0.12);
+      padding: 0.08rem 0.38rem;
+      border-radius: 6px;
+      margin-right: 0.35rem;
+    }
+
+    .mono {
+      font-family: var(--teds-font-mono);
+    }
+
+    /* Pills & Badges */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: var(--neu-raised-sm);
+    }
+
+    .pill-olive {
+      background: #D6E0CF;
+      color: var(--teds-accent-olive);
+    }
+
+    .pill-aventurine {
+      background: #CFEBE3;
+      color: #0B6752;
+    }
+
+    .pill-amber {
+      background: #EFE2CA;
+      color: #845718;
+    }
+
+    /* Botones Neuromórficos */
+    .neu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.58rem 0.95rem;
+      min-height: 40px;
+      border-radius: 14px;
+      border: 1px solid var(--teds-border);
+      background: linear-gradient(145deg, var(--teds-surface-elevated), var(--teds-surface));
+      color: var(--teds-ink);
+      font-family: var(--teds-font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--neu-raised-sm);
+      transition: all 0.16s ease;
+    }
+
+    .neu-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(16, 124, 99, 0.4);
+    }
+
+    .neu-btn:active,
+    .neu-btn.is-active {
+      box-shadow: var(--neu-inset);
+      transform: translateY(1px);
+    }
+
+    .neu-btn-primary {
+      background: linear-gradient(145deg, #169376, #0E6E58);
+      color: #F4FBF8;
+      border-color: rgba(11, 103, 82, 0.55);
+      box-shadow:
+        5px 5px 12px rgba(16, 124, 99, 0.28),
+        -4px -4px 10px rgba(255, 255, 255, 0.65),
+        0 0 18px rgba(16, 124, 99, 0.25);
+    }
+
+    .neu-btn-primary:active {
+      box-shadow: inset 3px 3px 8px rgba(6, 48, 38, 0.45);
+    }
+
+    /* Pestañas Superiores */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+      padding: 0.55rem;
+      margin-bottom: 1.35rem;
+    }
+
+    @media (min-width: 768px) {
+      .tab-bar {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .tab-btn {
+      width: 100%;
+      padding: 0.78rem 1rem;
+      border-radius: 15px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--teds-ink-secondary);
+      font-family: var(--teds-font-sans);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.35);
+      color: var(--teds-ink);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(145deg, #F0F6EE, #DCE6D9);
+      color: var(--teds-ink);
+      box-shadow: var(--ethereal-glow);
+      border-color: rgba(16, 124, 99, 0.38);
+    }
+
+    .tab-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .tab-sub {
+      font-size: 0.72rem;
+      color: var(--teds-ink-muted);
+      font-weight: 500;
+    }
+
+    /* Layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    @media (min-width: 900px) {
+      .grid-2 {
+        grid-template-columns: 1.05fr 0.95fr;
+      }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
+    }
+
+    @media (min-width: 820px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes pulseEther {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
+    }
+
+    .ether-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--teds-accent);
+      box-shadow: 0 0 10px rgba(16, 124, 99, 0.8);
+      animation: pulseEther 2.4s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    pre.json-box {
+      margin: 0;
+      padding: 0.8rem;
+      border-radius: 12px;
+      background: #17231A;
+      color: #CFECE2;
+      font-family: var(--teds-font-mono);
+      font-size: 0.72rem;
+      line-height: 1.45;
+      overflow-x: auto;
+      max-height: 230px;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    /* =====================================================================
+       ESCENA ANIMADA: CENA DE LOS FILÓSOFOS (TURNOS Y RECURSOS SIN CHOQUE)
+       ===================================================================== */
+    @keyframes orbitSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.92); opacity: 0.85; }
+      70% { transform: scale(1.26); opacity: 0; }
+      100% { transform: scale(1.26); opacity: 0; }
+    }
+
+    @keyframes marchDash {
+      to { stroke-dashoffset: -28; }
+    }
+
+    .anim-float {
+      animation: floatBob 2.2s ease-in-out infinite;
+    }
+
+    .anim-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    .anim-orbit {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: orbitSlow 14s linear infinite;
+    }
+
+    .anim-dash {
+      stroke-dasharray: 7 7;
+      animation: marchDash 1.1s linear infinite;
+    }
+
+    .paused-anim .anim-float,
+    .paused-anim .anim-ring,
+    .paused-anim .anim-orbit,
+    .paused-anim .anim-dash {
+      animation-play-state: paused !important;
+    }
+
+    .phil-badge-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--neu-raised-sm);
+      background: linear-gradient(145deg, #F0F6EE, #D5E0D0);
+      border: 1px solid var(--teds-border);
+    }
+
+    /* Diagrama de flujo superior de 3 etapas + bloques de mensaje/código visibles */
+    .flow-banner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (min-width: 820px) {
+      .flow-banner {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .flow-stage-card {
+      padding: 0.85rem 0.95rem;
+      border-radius: 16px;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      border: 1px solid var(--teds-border);
+      background: linear-gradient(145deg, var(--teds-surface-elevated), var(--teds-surface));
+      box-shadow: var(--neu-raised-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .flow-stage-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .flow-stage-card.is-focus {
+      box-shadow: var(--ethereal-glow);
+      border-color: rgba(16, 124, 99, 0.58);
+      background: linear-gradient(145deg, #F2F8F0, #DCE8DA);
+    }
+
+    .stage-block {
+      padding: 1.2rem;
+    }
+
+    .code-readout {
+      margin-top: 0.45rem;
+      padding: 0.78rem 0.9rem;
+      border-radius: 12px;
+      background: #142018;
+      color: #D8F3E8;
+      border: 1px solid rgba(16, 124, 99, 0.35);
+      font-family: var(--teds-font-mono);
+      font-size: 0.73rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.32);
+    }
+
+    .msg-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      margin-top: 0.9rem;
+    }
+
+    @media (min-width: 860px) {
+      .msg-grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Controles de Calculadora & Comparativa en Pestañas 2 y 3 */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 900px) {
+      .calc-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+      }
+    }
+
+    .neu-range {
+      width: 100%;
+      accent-color: var(--teds-accent);
+      cursor: pointer;
+    }
+
+    .neu-select {
+      width: 100%;
+      padding: 0.52rem 0.72rem;
+      border-radius: 12px;
+      border: 1px solid var(--teds-border);
+      background: var(--teds-surface-elevated);
+      color: var(--teds-ink);
+      font-family: var(--teds-font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: var(--neu-inset);
+    }
+
+    .stat-tile {
+      padding: 0.72rem 0.85rem;
+      border-radius: 14px;
+      background: rgba(240, 246, 238, 0.72);
+      border: 1px solid var(--teds-border);
+      box-shadow: var(--neu-raised-sm);
+    }
+
+    .matrix-table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      box-shadow: var(--neu-inset);
+      background: var(--teds-surface-recessed);
+      padding: 0.5rem;
+    }
+
+    table.neu-matrix {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      min-width: 620px;
+    }
+
+    table.neu-matrix th,
+    table.neu-matrix td {
+      padding: 0.55rem 0.65rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(54, 77, 56, 0.14);
+    }
+
+    table.neu-matrix th {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--teds-accent-olive);
+      font-weight: 800;
+    }
+
+    /* Tablero Mini Hermes en Etapa 3 + Consola WS/Webhook */
+    .kanban-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.55rem;
+      margin-top: 0.75rem;
+    }
+
+    @media (min-width: 900px) {
+      .kanban-mini-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .kanban-col {
+      padding: 0.6rem;
+      border-radius: 12px;
+      background: rgba(233, 240, 230, 0.78);
+      border: 1px solid var(--teds-border);
+      min-height: 86px;
+      transition: all 0.2s ease;
+    }
+
+    .kanban-col.is-active-col {
+      background: rgba(207, 235, 227, 0.92);
+      border-color: rgba(16, 124, 99, 0.55);
+      box-shadow: var(--ethereal-glow);
+    }
+
+    .kanban-col-title {
+      font-family: var(--teds-font-mono);
+      font-size: 0.64rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--teds-accent-olive);
+      margin-bottom: 0.35rem;
+    }
+
+    .kanban-ticket {
+      padding: 0.42rem 0.5rem;
+      border-radius: 9px;
+      background: #17231A;
+      color: #D8F3E8;
+      font-family: var(--teds-font-mono);
+      font-size: 0.66rem;
+      line-height: 1.3;
+    }
+
+    .ws-log-feed {
+      margin-top: 0.45rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: 12px;
+      background: #121C15;
+      color: #CBEFE3;
+      border: 1px solid rgba(16, 124, 99, 0.32);
+      font-family: var(--teds-font-mono);
+      font-size: 0.7rem;
+      line-height: 1.45;
+      max-height: 170px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ENCABEZADO GENERAL -->
+    <header class="neu-surface" style="padding: 1.35rem 1.45rem; margin-bottom: 1.2rem;">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1rem;">
+        <div style="max-width: 720px;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.55rem;">
+            <span class="pill pill-aventurine"><span class="ether-dot"></span> Escuadrón de 5 Agentes</span>
+            <span class="pill pill-olive">Estética Militar Etérea · TEDS V2.0</span>
+          </div>
+          <h1 style="margin: 0; font-size: clamp(1.4rem, 3.2vw, 2.05rem); font-weight: 800; letter-spacing: -0.025em;">
+            Ejército de Agentes · Guía Visual para Manny Mac
+          </h1>
+          <p class="plain-text" style="margin-top: 0.45rem;">
+            Un equipo de 5 asistentes automáticos que trabajan en orden, se pasan solo los datos necesarios y cuidan el presupuesto.
+          </p>
+          <div class="tech-note">
+            <span class="tech-badge">Tecnicismo</span>
+            Arquitectura de Nailea M. Falcón Triana · POO + <span class="mono">asyncio</span> + <span class="mono">Pydantic</span> + <span class="mono">Ollama</span> + <span class="mono">MCP</span> + <span class="mono">Hermes</span>.
+          </div>
+        </div>
+
+        <div class="neu-well" style="padding: 0.8rem 0.95rem; min-width: 225px;">
+          <div style="font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--teds-accent-olive);">
+            Idea Central en Simple
+          </div>
+          <p class="plain-text-sm" style="margin-top: 0.25rem; font-weight: 600; color: var(--teds-ink);">
+            Cada agente hace 1 trabajo claro y no carga textos gigantes.
+          </p>
+          <div class="tech-note" style="margin-top: 0.4rem; padding: 0.3rem 0.5rem; font-size: 0.68rem;">
+            <span class="tech-badge">Tecnicismo</span>
+            Payloads mínimos tipados + semáforos <span class="mono">asyncio</span>.
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- BARRA DE 3 PESTAÑAS -->
+    <noscript>Activa JavaScript y abre este archivo en un navegador.</noscript>
+    <p style="padding:1rem;line-height:1.6"><strong>Laboratorio local · Simulación sin servicios externos.</strong> Elige una pestaña. Para probar una orden usa «Ejecutar flujo completo» o el botón de inicio rápido. Los mensajes, acciones, precios y probabilidades son ejemplos.</p>
+    <nav class="neu-surface tab-bar" role="tablist" aria-label="Secciones principales">
+      <button id="tab-1" role="tab" aria-selected="true" onclick="switchTab(1)" class="tab-btn active">
+        <span class="tab-title">1. Muestra 1 · Journey Map</span>
+        <span class="tab-sub">Paso a paso visual de cómo trabajan los 5 agentes</span>
+      </button>
+      <button id="tab-2" role="tab" aria-selected="false" onclick="switchTab(2)" class="tab-btn">
+        <span class="tab-title">2. Requerimientos y Costos</span>
+        <span class="tab-sub">Qué se ocupa y cuánto cuesta aprox. al mes en 3 niveles</span>
+      </button>
+      <button id="tab-3" role="tab" aria-selected="false" onclick="switchTab(3)" class="tab-btn">
+        <span class="tab-title">3. Árbol Montecarlo y Herramientas</span>
+        <span class="tab-sub">Simulación de escenarios y qué herramienta conviene</span>
+      </button>
+    </nav>
+
+    <!-- =====================================================================
+         PESTAÑA 1: MUESTRA 1 · DIAGRAMA DE 3 ETAPAS + SIMULACIÓN AUTOMÁTICA
+         ===================================================================== -->
+    <section id="panel-1" role="tabpanel" aria-labelledby="tab-1" style="display: flex; flex-direction: column; gap: 1.25rem;"><div class="neu-surface" style="padding:1rem;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+<strong>Inicio rápido</strong>
+<button class="neu-btn" onclick="launch('safe')">1 · Prototipo</button>
+<button class="neu-btn" onclick="launch('approval')">2 · Revisión humana</button>
+<button class="neu-btn" onclick="launch('blocked')">3 · Bloqueo</button></div>
+
+      <!-- Barra de Control Global y Diagrama Superior de las 3 Escenas -->
+      <div class="neu-surface" style="padding: 1.2rem;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.9rem;">
+          <div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin-bottom: 0.3rem;">
+              <span class="pill pill-aventurine"><span class="ether-dot"></span> Simulación automática</span>
+              <span id="auto-cycle-pill" class="pill pill-olive mono">ESCENA 1 DE 3 · DECISIÓN</span>
+            </div>
+            <h2 style="margin: 0; font-size: 1.12rem; font-weight: 800;">
+              Flujo Visual en 3 Etapas: Decisión de Manny → Filósofos y Semáforos → 5 Agentes + Hermes
+            </h2>
+            <p class="plain-text-sm" style="margin-top: 0.25rem;">
+              La simulación avanza sola para que Manny vea primero qué se decide, luego cómo se evitan choques y al final cómo trabajan los 5 agentes con sus mensajes simulados.
+            </p>
+            <div class="tech-note">
+              <span class="tech-badge">Tecnicismo</span>
+              Ciclo automático de 3 escenas con selección <span class="mono">local / cloud_24_7</span>, control <span class="mono">asyncio.Semaphore / Lock</span> y pipeline <span class="mono">Pydantic + MCP + Hermes</span>.
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+            <button type="button" id="btn-auto-global" onclick="toggleGlobalSimulation()" class="neu-btn neu-btn-primary">
+              <span id="icon-auto-global">❚❚</span> <span id="label-auto-global">Simulación Automática: ON</span>
+            </button>
+            <button type="button" onclick="stepGlobalScene()" class="neu-btn">
+              Siguiente escena →
+            </button>
+            <button type="button" onclick="restartGlobalSimulation()" class="neu-btn">
+              Reiniciar ciclo
+            </button>
+          </div>
+        </div>
+
+        <!-- Diagrama de Flujo Horizontal de 3 Etapas -->
+        <div class="flow-banner">
+          <button type="button" id="flow-card-1" onclick="focusStage(1)" class="flow-stage-card is-focus">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; margin-bottom: 0.3rem;">
+              <span class="pill pill-aventurine mono" style="padding: 0.16rem 0.55rem; font-size: 0.66rem;">ETAPA 1 · DECISIÓN</span>
+              <span class="mono" style="font-size: 0.72rem; font-weight: 800; color: #0B6752;">Local vs. 24/7 →</span>
+            </div>
+            <div style="font-size: 0.88rem; font-weight: 800; color: var(--teds-ink);">Manny elige dónde correrlo</div>
+            <div class="plain-text-sm" style="font-size: 0.76rem; margin-top: 0.15rem;">En su compu ($0, rápido) o en nube 24/7.</div>
+          </button>
+
+          <button type="button" id="flow-card-2" onclick="focusStage(2)" class="flow-stage-card">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; margin-bottom: 0.3rem;">
+              <span class="pill pill-olive mono" style="padding: 0.16rem 0.55rem; font-size: 0.66rem;">ETAPA 2 · FILÓSOFOS</span>
+              <span class="mono" style="font-size: 0.72rem; font-weight: 800; color: #3F5E38;">Sin deadlock →</span>
+            </div>
+            <div style="font-size: 0.88rem; font-weight: 800; color: var(--teds-ink);">Cena de los filósofos y turnos</div>
+            <div class="plain-text-sm" style="font-size: 0.76rem; margin-top: 0.15rem;">Fichas y semáforos reparten el turno sin trabarse.</div>
+          </button>
+
+          <button type="button" id="flow-card-3" onclick="focusStage(3)" class="flow-stage-card">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; margin-bottom: 0.3rem;">
+              <span class="pill pill-amber mono" style="padding: 0.16rem 0.55rem; font-size: 0.66rem;">ETAPA 3 · 5 AGENTES</span>
+              <span class="mono" style="font-size: 0.72rem; font-weight: 800; color: #845718;">Hermes Kanban</span>
+            </div>
+            <div style="font-size: 0.88rem; font-weight: 800; color: var(--teds-ink);">Cadena de 5 agentes y tablero</div>
+            <div class="plain-text-sm" style="font-size: 0.76rem; margin-top: 0.15rem;">Cada agente pasa solo los datos clave hasta cerrar.</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           ETAPA 1 (DIAGRAMA / ESCENA 1): DECISIÓN DE MANNY — LOCAL VS 24/7
+           =================================================================== -->
+      <article id="stage-section-1" class="neu-surface stage-block">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.85rem;">
+          <div>
+            <span class="pill pill-aventurine mono" style="margin-bottom: 0.35rem;">ESCENA 1 · DECISIÓN INICIAL DE MANNY</span>
+            <h3 style="margin: 0; font-size: 1.06rem; font-weight: 800;">
+              ¿Cómo quiere Manny correr el ejército de agentes: en Local o en Nube 24/7?
+            </h3>
+            <p class="plain-text-sm" style="margin-top: 0.22rem;">
+              Primero Manny decide el entorno: <strong>Local</strong> en su compu (casi $0 y respuesta rápida) o <strong>Nube 24/7</strong> (prendido todo el día aunque apague su equipo).
+            </p>
+            <div class="tech-note">
+              <span class="tech-badge">Tecnicismo</span>
+              Selección de perfil <span class="mono">runtime_mode</span> (<span class="mono">local</span> vs. <span class="mono">cloud_24_7</span>) que ajusta endpoint LLM, latencia y disponibilidad continua.
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+            <button type="button" id="btn-mode-local" onclick="chooseMannyMode('local')" class="neu-btn neu-btn-primary is-active">
+              💻 Local (PC / $0 / Rápido)
+            </button>
+            <button type="button" id="btn-mode-vps" onclick="chooseMannyMode('vps_docker')" class="neu-btn">
+              🐳 VPS + Docker (SSH)
+            </button>
+            <button type="button" id="btn-mode-cloud" onclick="chooseMannyMode('cloud_24_7')" class="neu-btn">
+              ☁️ Nube 24/7 (Híbrido)
+            </button>
+          </div>
+        </div>
+
+        <!-- Ilustración SVG de Manny con Globo de Pregunta y Ramas Local vs VPS vs Nube 24/7 -->
+        <div class="neu-well" style="padding: 0.75rem; overflow-x: auto;">
+          <svg viewBox="0 0 880 235" style="width: 100%; min-width: 580px; height: auto; display: block;" role="img" aria-label="Ilustración de Manny decidiendo entre Local PC, VPS Docker o Nube 24/7">
+            <!-- Personaje Ilustrado: Manny -->
+            <g class="anim-float">
+              <circle cx="92" cy="90" r="26" fill="#3F5E38" stroke="#162219" stroke-width="2" />
+              <circle cx="92" cy="86" r="15" fill="#E8D2B5" />
+              <path d="M84 82 Q92 75 100 82" fill="none" stroke="#162219" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="87" cy="86" r="1.7" fill="#162219" />
+              <circle cx="97" cy="86" r="1.7" fill="#162219" />
+              <path d="M87 92 Q92 96 97 92" fill="none" stroke="#162219" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M64 150 Q64 120 92 120 Q120 120 120 150 Z" fill="#107C63" stroke="#162219" stroke-width="2" />
+              <rect x="64" y="156" width="56" height="22" rx="8" fill="#D5E0D0" />
+              <text x="92" y="171" text-anchor="middle" font-size="9.5" font-weight="800" fill="#162219" class="mono">MANNY MAC</text>
+            </g>
+
+            <!-- Globo de Diálogo de Manny -->
+            <rect x="142" y="28" width="316" height="86" rx="16" fill="#F3F8F1" stroke="#107C63" stroke-width="2" />
+            <polygon points="142,80 126,90 142,98" fill="#F3F8F1" stroke="#107C63" stroke-width="2" />
+            <line x1="142" y1="82" x2="142" y2="96" stroke="#F3F8F1" stroke-width="3" />
+            <text x="158" y="52" font-size="10.8" font-weight="800" fill="#162219">
+              "¿Lo corremos en LOCAL ($0 en PC),"
+            </text>
+            <text x="158" y="70" font-size="10.8" font-weight="800" fill="#162219">
+              "en VPS + DOCKER (SSH) o en NUBE 24/7?"
+            </text>
+            <text id="svg-manny-choice-tag" x="158" y="96" font-size="9.2" font-weight="800" fill="#0B6752" class="mono">
+              ELECCIÓN ACTUAL: LOCAL (PC · ~$0 · BAJA LATENCIA)
+            </text>
+
+            <!-- Conectores a 3 Opciones -->
+            <path id="svg-branch-local" d="M 458 50 C 505 50, 505 46, 548 46" fill="none" stroke="#107C63" stroke-width="3.5" class="anim-dash" />
+            <path id="svg-branch-vps" d="M 458 72 C 505 72, 505 118, 548 118" fill="none" stroke="#7E947A" stroke-width="2" stroke-dasharray="5 5" />
+            <path id="svg-branch-cloud" d="M 458 94 C 505 94, 505 190, 548 190" fill="none" stroke="#7E947A" stroke-width="2" stroke-dasharray="5 5" />
+
+            <!-- Opción 1: Local -->
+            <g onclick="chooseMannyMode('local')" style="cursor: pointer;">
+              <rect id="svg-box-local" x="548" y="14" width="312" height="62" rx="13" fill="#107C63" stroke="#0B6752" stroke-width="2.2" />
+              <text x="564" y="36" font-size="10.5" font-weight="800" fill="#FFFFFF">1. LOCAL · En tu compu (Ollama + GGUF)</text>
+              <text x="564" y="53" font-size="9" fill="#E3F8F1">Casi $0 · privacidad · modelos de Kaggle LoRA/GGUF</text>
+              <text x="564" y="68" font-size="8.4" font-weight="700" fill="#C9EFE2" class="mono">localhost:11434 · temp=0 · pruebas rápidas</text>
+            </g>
+
+            <!-- Opción 2: VPS + Docker + SSH -->
+            <g onclick="chooseMannyMode('vps_docker')" style="cursor: pointer;">
+              <rect id="svg-box-vps" x="548" y="86" width="312" height="62" rx="13" fill="#E8EFE4" stroke="#3F5E38" stroke-width="1.8" />
+              <text x="564" y="108" font-size="10.5" font-weight="800" fill="#162219">2. VPS + DOCKER · Despliegue vía SSH</text>
+              <text x="564" y="125" font-size="9" fill="#394D3F">Probar en local y subir contenedor al VPS (Hostinger)</text>
+              <text x="564" y="140" font-size="8.4" font-weight="700" fill="#3F5E38" class="mono">docker compose up -d · MCP · Hermes Kanban</text>
+            </g>
+
+            <!-- Opción 3: Nube 24/7 Híbrido -->
+            <g onclick="chooseMannyMode('cloud_24_7')" style="cursor: pointer;">
+              <rect id="svg-box-cloud" x="548" y="158" width="312" height="64" rx="13" fill="#E8EFE4" stroke="#9E6B24" stroke-width="1.8" />
+              <text x="564" y="180" font-size="10.5" font-weight="800" fill="#162219">3. NUBE 24/7 · Híbrido (Local + Cloud)</text>
+              <text x="564" y="197" font-size="9" fill="#394D3F">Encendido todo el día · cuidando gasto de tokens</text>
+              <text x="564" y="213" font-size="8.4" font-weight="700" fill="#845718" class="mono">Orquestador selectivo + obreros ligeros</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Lectura Clara + Mensaje/Código Debajo de la Escena 1 -->
+        <div class="msg-grid-2">
+          <div class="neu-well" style="padding: 0.85rem;">
+            <div style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--teds-accent-olive);">
+              Qué significa esta decisión para Manny
+            </div>
+            <p id="stage1-plain" class="plain-text" style="margin-top: 0.3rem;"></p>
+            <div id="stage1-tech" class="tech-note"></div>
+          </div>
+
+          <div>
+            <div style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--teds-ink-secondary);">
+              Mensaje / Configuración Enviada al Arranque
+            </div>
+            <pre id="stage1-code" class="code-readout"></pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================================================================
+           ETAPA 2 (DIAGRAMA / ESCENA 2): CENA DE LOS FILÓSOFOS + SEMÁFOROS
+           =================================================================== -->
+      <article id="philosophers-scene-card" class="neu-surface stage-block">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.85rem;">
+          <div style="max-width: 650px;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin-bottom: 0.35rem;">
+              <span class="pill pill-aventurine"><span class="ether-dot"></span> ESCENA 2 · CENA DE LOS FILÓSOFOS</span>
+              <span id="phil-turn-pill" class="pill pill-olive mono">TURNO ACTIVO: A2 LECTOR</span>
+            </div>
+            <h3 style="margin: 0; font-size: 1.06rem; font-weight: 800;">
+              Semáforos, fichas compartidas y cómo se evitan los deadlocks (atascos)
+            </h3>
+            <p class="plain-text-sm" style="margin-top: 0.25rem;">
+              Los 5 agentes se sientan a la mesa y comparten fichas (herramientas). Si todos agarran una ficha y esperan la otra sin soltar, hay <strong>atasco (deadlock)</strong>; con <strong>turnos y semáforos</strong>, cada uno avanza en orden sin bloquearse.
+            </p>
+            <div class="tech-note">
+              <span class="tech-badge">Tecnicismo</span>
+              Prevención de <span class="mono">deadlock</span> mediante adquisición ordenada + <span class="mono">asyncio.Semaphore</span> (<span class="mono">llm_semaphore</span>, <span class="mono">mcp_semaphore</span>) y <span class="mono">asyncio.Lock</span> (<span class="mono">hermes_lock</span>).
+            </div>
+          </div>
+
+          <!-- Toggle Deadlock Evitado vs Simulación Deadlock + Controles -->
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem;">
+            <button type="button" id="btn-deadlock-toggle" onclick="toggleDeadlockDemo()" class="neu-btn neu-btn-primary">
+              🛡️ Modo: Semáforo (Sin Deadlock)
+            </button>
+            <button type="button" onclick="stepPhilosopherManual()" class="neu-btn">
+              Paso turno →
+            </button>
+            <button type="button" id="phil-toggle-btn" onclick="togglePhilosopherMotion()" class="neu-btn">
+              <span id="phil-toggle-icon">❚❚</span> <span id="phil-toggle-label">Pausar</span>
+            </button>
+            <button type="button" id="phil-speed-btn" onclick="cyclePhilosopherSpeed()" class="neu-btn mono">
+              Vel: 1x
+            </button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Mesa Animada SVG de 5 Filósofos + Fichas/Semáforos -->
+          <div class="neu-well" style="padding: 0.7rem; overflow-x: auto;">
+            <svg id="philosophers-svg" viewBox="0 0 520 330" style="width: 100%; min-width: 380px; height: auto; display: block;" role="img" aria-label="Escena animada de la cena de los 5 agentes filósofos compartiendo fichas de recursos">
+              <circle cx="260" cy="165" r="102" fill="none" stroke="#89A487" stroke-width="1.4" stroke-dasharray="6 6" class="anim-orbit" />
+              <circle cx="260" cy="165" r="56" fill="#E3EAE0" stroke="#6B8A63" stroke-width="2" />
+              <text x="260" y="157" text-anchor="middle" font-size="9.2" font-weight="800" fill="#3F5E38">SEMÁFORO</text>
+              <text id="phil-center-status" x="260" y="174" text-anchor="middle" font-size="8.4" font-weight="800" fill="#0B6752" class="mono">ORDEN OK</text>
+
+              <g id="phil-forks-layer"></g>
+              <g id="phil-seats-layer"></g>
+            </svg>
+          </div>
+
+          <!-- Lista de 5 Filósofos con Íconos Animados -->
+          <div id="phil-roster-list" style="display: flex; flex-direction: column; gap: 0.42rem;"></div>
+        </div>
+
+        <!-- Mensajes y Código Visibles Debajo de la Escena 2 (Sin Recortes) -->
+        <div class="msg-grid-2">
+          <div class="neu-well" style="padding: 0.85rem;">
+            <div style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--teds-accent-olive);">
+              Qué está pasando en la mesa ahora mismo
+            </div>
+            <p id="phil-live-plain" class="plain-text" style="margin-top: 0.3rem; font-size: 0.84rem;"></p>
+            <div id="phil-live-tech" class="tech-note"></div>
+          </div>
+
+          <div>
+            <div style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--teds-ink-secondary);">
+              Mensaje de Semáforo / Lock y Carga Mínima entre Agentes
+            </div>
+            <pre id="stage2-code" class="code-readout"></pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================================================================
+           ETAPA 3 (DIAGRAMA / ESCENA 3): PIPELINE DE 5 AGENTES + HERMES KANBAN
+           =================================================================== -->
+      <article id="stage-section-3" class="neu-surface stage-block">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.85rem;">
+          <div style="max-width: 680px;">
+            <span class="pill pill-amber mono" style="margin-bottom: 0.35rem;">ESCENA 3 · SIMULACIÓN END-TO-END COMPLETA (5 AGENTES + HERMES + POSTMAN/WS)</span>
+            <h3 style="margin: 0; font-size: 1.06rem; font-weight: 800;">
+              Recorrido completo automatizado: Pedido → Agentes 1 a 5 → Hermes Kanban + Webhooks/WebSocket
+            </h3>
+            <p class="plain-text-sm" style="margin-top: 0.22rem;">
+              Corre todo el ciclo simulado de extremo a extremo: entra una orden, avanzan los 5 agentes, se mueve la tarjeta en Hermes y se muestran los mensajes de Postman, Webhooks y WebSocket. Si el Guardián pide revisión, puedes aprobar o rechazar ahí mismo.
+            </p>
+            <div class="tech-note">
+              <span class="tech-badge">Tecnicismo</span>
+              Pipeline <span class="mono">POST /tasks</span> → <span class="mono">A1 Orchestrator</span> → <span class="mono">A2 Ingestor</span> → <span class="mono">A3 Analyst</span> → <span class="mono">A4 Verifier</span> → <span class="mono">A5 Gatekeeper</span> + <span class="mono">HermesMCPTool</span> + <span class="mono">scripts/run_script_cli.py</span> + <span class="mono">WS /ws/events</span> + <span class="mono">POST /gatekeeper/{id}/decision</span>.
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+            <button type="button" id="btn-stage3-run" onclick="runFullEndToEndPipeline()" class="neu-btn neu-btn-primary">
+              ▶ Ejecutar Flujo Completo
+            </button>
+            <button type="button" onclick="nextJourneyStep()" class="neu-btn">
+              Avanzar 1 paso →
+            </button>
+            <button type="button" onclick="resetJourneyStep()" class="neu-btn">
+              Reiniciar flujo
+            </button>
+          </div>
+        </div>
+
+        <!-- Selector de Escenarios End-to-End (Incluye Aprobación Gatekeeper y Riesgo Alto) -->
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.85rem;">
+          <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;" id="e2e-scenario-buttons">
+            <button type="button" id="scen-btn-safe" onclick="selectE2eScenario('safe')" class="neu-btn neu-btn-primary is-active">
+              1. Prototipo Seguro (Auto-Aprueba)
+            </button>
+            <button type="button" id="scen-btn-approval" onclick="selectE2eScenario('approval')" class="neu-btn">
+              2. Requiere Aprobación (Gatekeeper Pausa)
+            </button>
+            <button type="button" id="scen-btn-blocked" onclick="selectE2eScenario('blocked')" class="neu-btn">
+              3. Riesgo Alto (Bloqueado / Rechazo)
+            </button>
+          </div>
+          <span id="e2e-pipeline-status" class="pill pill-aventurine mono">LISTO · ESCENARIO 1</span>
+        </div>
+
+        <!-- Banner Interactivo cuando Gatekeeper está en AWAITING_APPROVAL -->
+        <div id="gatekeeper-approval-bar" class="neu-well hidden" style="padding: 0.8rem 1rem; margin-bottom: 0.85rem; border: 1.5px solid rgba(158, 107, 36, 0.55); background: rgba(242, 230, 208, 0.72);">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem;">
+            <div>
+              <span class="pill pill-amber mono" style="margin-bottom: 0.25rem;">AWAITING_APPROVAL · POST /gatekeeper/{id}/decision</span>
+              <div style="font-size: 0.84rem; font-weight: 800; color: var(--teds-ink);">
+                El Agente 5 (Gatekeeper) pausó la tarea para revisión antes de ejecutar el script.
+              </div>
+              <div class="plain-text-sm" style="font-size: 0.76rem;">
+                Decide desde aquí (simulando Postman) si apruebas para mover a <strong>DONE</strong> o rechazas para mover a <strong>REJECTED</strong>.
+              </div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+              <button type="button" onclick="resolveGatekeeperPause(true)" class="neu-btn neu-btn-primary">
+                ✓ Aprobar (approved: true)
+              </button>
+              <button type="button" onclick="resolveGatekeeperPause(false)" class="neu-btn">
+                ✕ Rechazar (approved: false)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Diagrama SVG Horizontal de 6 Nodos del Pipeline -->
+        <div class="neu-well" style="padding: 0.75rem; overflow-x: auto;">
+          <svg id="journey-svg" viewBox="0 0 980 215" style="width: 100%; min-width: 640px; height: auto; display: block;" role="img" aria-label="Diagrama de flujo de 6 pasos desde la orden hasta el tablero Hermes">
+            <defs>
+              <filter id="glowAventurine" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <rect x="20" y="10" width="940" height="28" rx="10" fill="#DDE6D8" />
+            <text x="34" y="28" font-size="10.2" font-weight="800" fill="#3F5E38">TABLERO HERMES:</text>
+            <text id="svg-hermes-badge" x="155" y="28" font-size="10.2" font-weight="800" fill="#107C63" class="mono">TARJETA-101 · POR HACER</text>
+            <text x="565" y="28" font-size="10" font-weight="700" fill="#5A7060">MENSAJE ACTIVO:</text>
+            <text id="svg-data-badge" x="688" y="28" font-size="10.2" font-weight="800" fill="#162219" class="mono">PedidoInicial</text>
+
+            <line x1="146" y1="120" x2="176" y2="120" stroke="#6B8A63" stroke-width="2.5" class="anim-dash" />
+            <line x1="302" y1="120" x2="332" y2="120" stroke="#6B8A63" stroke-width="2.5" class="anim-dash" />
+            <line x1="458" y1="120" x2="488" y2="120" stroke="#6B8A63" stroke-width="2.5" class="anim-dash" />
+            <line x1="614" y1="120" x2="644" y2="120" stroke="#6B8A63" stroke-width="2.5" class="anim-dash" />
+            <line x1="770" y1="120" x2="800" y2="120" stroke="#6B8A63" stroke-width="2.5" class="anim-dash" />
+
+            <g id="journey-svg-nodes"></g>
+          </svg>
+        </div>
+
+        <!-- Tablero Mini Hermes en Vivo (5 Columnas: BACKLOG -> INGESTED -> ANALYZED -> VERIFIED -> DONE/PAUSA/REJECTED) -->
+        <div class="kanban-mini-grid" id="hermes-live-board">
+          <div id="kcol-BACKLOG" class="kanban-col is-active-col">
+            <div class="kanban-col-title">1. BACKLOG</div>
+            <div id="kslot-BACKLOG"></div>
+          </div>
+          <div id="kcol-INGESTED" class="kanban-col">
+            <div class="kanban-col-title">2. INGESTED</div>
+            <div id="kslot-INGESTED"></div>
+          </div>
+          <div id="kcol-ANALYZED" class="kanban-col">
+            <div class="kanban-col-title">3. ANALYZED</div>
+            <div id="kslot-ANALYZED"></div>
+          </div>
+          <div id="kcol-VERIFIED" class="kanban-col">
+            <div class="kanban-col-title">4. VERIFIED</div>
+            <div id="kslot-VERIFIED"></div>
+          </div>
+          <div id="kcol-FINAL" class="kanban-col">
+            <div class="kanban-col-title">5. DONE / GATE</div>
+            <div id="kslot-FINAL"></div>
+          </div>
+        </div>
+
+        <!-- Selector Compacto de Pasos + Detalle, Código JSON y Stream WS/Webhook -->
+        <div class="grid-2" style="margin-top: 0.95rem;">
+          <div style="display: flex; flex-direction: column; gap: 0.45rem;" id="journey-step-buttons"></div>
+
+          <div class="neu-well" style="padding: 0.9rem; display: flex; flex-direction: column; gap: 0.65rem;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.45rem;">
+              <span id="step-pill" class="pill pill-aventurine mono">PASO 1 DE 6</span>
+              <span id="step-hermes-pill" class="pill pill-olive mono">TARJETA-101 · POR HACER</span>
+            </div>
+
+            <h4 id="step-title" style="margin: 0; font-size: 1.02rem; font-weight: 800;"></h4>
+            <p id="step-plain" class="plain-text" style="font-size: 0.85rem;"></p>
+            <div id="step-tech" class="tech-note" style="margin-top: 0;"></div>
+
+            <div>
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+                <span style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--teds-ink-secondary);">
+                  Payload / Mensaje JSON del Paso
+                </span>
+                <button type="button" onclick="copyCurrentPayload()" class="neu-btn" style="padding: 0.25rem 0.6rem; min-height: 28px; font-size: 0.7rem;">
+                  <span id="copy-payload-label">Copiar JSON</span>
+                </button>
+              </div>
+              <div class="tech-note" style="margin-top: 0.3rem; margin-bottom: 0.35rem; padding: 0.28rem 0.5rem; font-size: 0.68rem;">
+                <span class="tech-badge">Tecnicismo</span>
+                <span id="step-in-schema" class="mono"></span> → <span id="step-out-schema" class="mono"></span>
+              </div>
+              <pre id="step-json" class="code-readout" style="margin-top: 0;"></pre>
+            </div>
+
+            <div>
+              <div style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--teds-ink-secondary);">
+                Eventos en Vivo · WebSocket (/ws/events) + Webhooks + Postman
+              </div>
+              <div id="e2e-ws-stream" class="ws-log-feed"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- =====================================================================
+         PESTAÑA 2: REQUERIMIENTOS Y COSTOS (3 NIVELES + GRÁFICA SVG + FILTRO)
+         ===================================================================== -->
+    <section id="panel-2" role="tabpanel" aria-labelledby="tab-2" class="hidden" style="display: flex; flex-direction: column; gap: 1.2rem;">
+      <!-- Selector de Nivel + Calculadora Interactiva de Costo Mensual y Recursos -->
+      <div class="neu-surface" style="padding: 1.25rem;">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.9rem;">
+          <div>
+            <span class="pill pill-aventurine mono" style="margin-bottom: 0.35rem;">DIMENSIONAMIENTO DE INGENIERÍA Y PRESUPUESTO</span>
+            <h2 style="margin: 0; font-size: 1.12rem; font-weight: 800;">
+              Requerimientos y Costo Estimado al Mes (Niveles 1, 2 y 3)
+            </h2>
+            <p class="plain-text-sm" style="margin-top: 0.25rem;">
+              Elige un nivel base o mueve los controles para ver cuánto cuesta aprox. al mes, qué infraestructura pide y qué grado de ingeniería se necesita.
+            </p>
+            <div class="tech-note">
+              <span class="tech-badge">Tecnicismo</span>
+              Estimación dinámica OPEX/recursos: <span class="mono">Nivel 1 MVP (~$0–$5/mo)</span> · <span class="mono">Nivel 2 VPS (~$15–$40/mo)</span> · <span class="mono">Nivel 3 Institucional/Global ($500–$3,000+/mo)</span>.
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+            <button type="button" id="lvl-btn-1" onclick="selectEngineeringLevel(1)" class="neu-btn neu-btn-primary is-active">
+              Nivel 1 · MVP (~$0–$5)
+            </button>
+            <button type="button" id="lvl-btn-2" onclick="selectEngineeringLevel(2)" class="neu-btn">
+              Nivel 2 · Intermedio (~$15–$40)
+            </button>
+            <button type="button" id="lvl-btn-3" onclick="selectEngineeringLevel(3)" class="neu-btn">
+              Nivel 3 · Global (Miles USD)
+            </button>
+            <button type="button" id="lvl-btn-all" onclick="selectEngineeringLevel('all')" class="neu-btn">
+              Ver Todos
+            </button>
+          </div>
+        </div>
+
+        <div class="calc-grid">
+          <!-- Controles Interactivos -->
+          <div class="neu-well" style="padding: 0.95rem; display: flex; flex-direction: column; gap: 0.85rem;">
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 800; margin-bottom: 0.25rem;">
+                <span>Tareas / Órdenes al mes</span>
+                <span id="calc-tasks-label" class="mono" style="color: var(--teds-accent);">600 tareas/mes</span>
+              </div>
+              <input id="calc-tasks-slider" type="range" min="50" max="50000" step="50" value="600" oninput="recalculateCostsAndResources()" class="neu-range" />
+            </div>
+
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 800; margin-bottom: 0.25rem;">
+                <span>Porcentaje resuelto en Local / Scripts deterministas</span>
+                <span id="calc-local-label" class="mono" style="color: var(--teds-accent-olive);">85% Local / 15% Nube</span>
+              </div>
+              <input id="calc-local-slider" type="range" min="0" max="100" step="5" value="85" oninput="recalculateCostsAndResources()" class="neu-range" />
+            </div>
+
+            <div class="msg-grid-2" style="margin-top: 0;">
+              <div>
+                <label for="calc-model-tier" style="display: block; font-size: 0.72rem; font-weight: 800; margin-bottom: 0.28rem;">
+                  Modelo / Cerebro del sistema
+                </label>
+                <select id="calc-model-tier" onchange="recalculateCostsAndResources()" class="neu-select">
+                  <option value="ollama_3b">Ollama Local 3B–7B (GGUF · ~$0)</option>
+                  <option value="hybrid_vps">VPS Docker + API selectiva (Moderado)</option>
+                  <option value="enterprise_gpu">Clúster GPUs / Modelos frontera (Alto)</option>
+                </select>
+              </div>
+              <div>
+                <label for="calc-concurrency-mode" style="display: block; font-size: 0.72rem; font-weight: 800; margin-bottom: 0.28rem;">
+                  Núcleo concurrente
+                </label>
+                <select id="calc-concurrency-mode" onchange="recalculateCostsAndResources()" class="neu-select">
+                  <option value="python_asyncio">Python POO + asyncio + Semáforos</option>
+                  <option value="hybrid_cpp_py">Núcleo C++ / Python + Scripts + MCP</option>
+                  <option value="distributed_workers">Workers Multi-Nodo + Colas / Webhooks</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="stat-tile" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem;">
+              <div>
+                <div style="font-size: 0.68rem; font-weight: 800; text-transform: uppercase; color: var(--teds-ink-muted);">
+                  Costo Mensual Estimado
+                </div>
+                <div id="calc-cost-output" class="mono" style="font-size: 1.25rem; font-weight: 800; color: #0B6752;">
+                  ~$0 – $5 USD / mes
+                </div>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-size: 0.68rem; font-weight: 800; text-transform: uppercase; color: var(--teds-ink-muted);">
+                  Cómputo y Memoria
+                </div>
+                <div id="calc-hw-output" class="mono" style="font-size: 0.82rem; font-weight: 800; color: var(--teds-ink);">
+                  8–16 GB RAM · 1 Nodo Local
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gráfica SVG Comparativa de Costos y Recursos (Niveles 1, 2 y 3) -->
+          <div class="neu-well" style="padding: 0.9rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.6rem;">
+            <div>
+              <div style="font-size: 0.78rem; font-weight: 800; margin-bottom: 0.2rem;">
+                Comparativa Visual: Costo Mensual y Exigencia por Nivel
+              </div>
+              <p id="calc-plain-summary" class="plain-text-sm" style="color: var(--teds-ink); font-weight: 600;"></p>
+              <p id="annual" style="margin:10px 0"></p><div id="calc-tech-summary" class="tech-note"></div>
+            </div>
+
+            <svg viewBox="0 0 480 172" style="width: 100%; height: auto; display: block;" role="img" aria-label="Gráfica SVG de costos mensuales y uso de recursos en Niveles 1, 2 y 3">
+              <line x1="126" y1="14" x2="126" y2="148" stroke="#7D947A" stroke-width="1.4" />
+              <line x1="126" y1="148" x2="466" y2="148" stroke="#7D947A" stroke-width="1.4" />
+
+              <!-- Fila Nivel 1 -->
+              <text x="6" y="42" font-size="10.5" font-weight="800" fill="#0B6752">Nivel 1 · MVP</text>
+              <rect x="132" y="25" width="44" height="22" rx="7" fill="#107C63" />
+              <rect id="svg-lvl1-dyn" x="176" y="25" width="24" height="22" rx="6" fill="#6B8A63" opacity="0.7" />
+              <text id="svg-lvl1-text" x="208" y="40" font-size="9.5" font-weight="800" fill="#162219" class="mono">~$0–$5/mo</text>
+
+              <!-- Fila Nivel 2 -->
+              <text x="6" y="84" font-size="10.5" font-weight="800" fill="#3F5E38">Nivel 2 · VPS</text>
+              <rect x="132" y="67" width="115" height="22" rx="7" fill="#3F5E38" />
+              <rect id="svg-lvl2-dyn" x="247" y="67" width="38" height="22" rx="6" fill="#107C63" opacity="0.65" />
+              <text id="svg-lvl2-text" x="292" y="82" font-size="9.5" font-weight="800" fill="#162219" class="mono">~$15–$40/mo</text>
+
+              <!-- Fila Nivel 3 -->
+              <text x="6" y="126" font-size="10.5" font-weight="800" fill="#845718">Nivel 3 · Global</text>
+              <rect x="132" y="109" width="225" height="22" rx="7" fill="#9E6B24" />
+              <rect id="svg-lvl3-dyn" x="357" y="109" width="42" height="22" rx="6" fill="#3F5E38" opacity="0.65" />
+              <text id="svg-lvl3-text" x="404" y="124" font-size="9.5" font-weight="800" fill="#845718" class="mono">$500–$3k+</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Tarjetas de Niveles: Explicación Sencilla Arriba + Tecnicismo Debajo -->
+      <div class="grid-3">
+        <article id="lvl-card-1" class="neu-card is-selected" style="padding: 1.15rem; border-top: 4px solid #107C63;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.45rem;">
+            <span class="pill pill-aventurine">NIVEL 1 · MVP</span>
+            <span class="mono" style="font-size: 0.84rem; font-weight: 800; color: #0B6752;">~$0 – $5 / mes</span>
+          </div>
+          <h3 style="margin: 0.6rem 0 0.25rem; font-size: 0.98rem; font-weight: 800;">
+            Arrancar en tu compu y probar con Manny
+          </h3>
+          <p class="plain-text-sm">
+            Usa tu computadora actual, un modelo ligero gratuito y pruebas directas sin pagar rentas mensuales altas.
+          </p>
+          <div class="tech-note">
+            <span class="tech-badge">Tecnicismo</span>
+            PC local (8–16 GB RAM) + <span class="mono">Python POO</span> + <span class="mono">asyncio</span> + <span class="mono">Ollama</span> (GGUF 3B–7B) + <span class="mono">Postman</span> + <span class="mono">Hermes</span>.
+          </div>
+        </article>
+
+        <article id="lvl-card-2" class="neu-card" style="padding: 1.15rem; border-top: 4px solid #3F5E38;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.45rem;">
+            <span class="pill pill-olive">NIVEL 2 · INTERMEDIO</span>
+            <span class="mono" style="font-size: 0.84rem; font-weight: 800; color: #3F5E38;">~$15 – $40 / mes</span>
+          </div>
+          <h3 style="margin: 0.6rem 0 0.25rem; font-size: 0.98rem; font-weight: 800;">
+            Prendido 24/7 en servidor con gasto medido
+          </h3>
+          <p class="plain-text-sm">
+            Corre todo el día en un servidor remoto con contenedores y apoyo de nube solo cuando hace falta razonar más.
+          </p>
+          <div class="tech-note">
+            <span class="tech-badge">Tecnicismo</span>
+            VPS (Hostinger KVM) + <span class="mono">Docker Compose</span> vía <span class="mono">SSH</span> + <span class="mono">FastAPI</span> REST/WS/Webhooks + <span class="mono">MCP</span> deterministas.
+          </div>
+        </article>
+
+        <article id="lvl-card-3" class="neu-card" style="padding: 1.15rem; border-top: 4px solid #9E6B24;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.45rem;">
+            <span class="pill pill-amber">NIVEL 3 · GLOBAL</span>
+            <span class="mono" style="font-size: 0.84rem; font-weight: 800; color: #845718;">$500 – $3,000+ / mes</span>
+          </div>
+          <h3 style="margin: 0.6rem 0 0.25rem; font-size: 0.98rem; font-weight: 800;">
+            Alto volumen, alta velocidad o misión crítica
+          </h3>
+          <p class="plain-text-sm">
+            Para miles de operaciones continuas, modelos afinados a medida y servidores con más memoria o GPUs.
+          </p>
+          <div class="tech-note">
+            <span class="tech-badge">Tecnicismo</span>
+            Multi-nodo / GPUs + <span class="mono">LoRA</span> en Kaggle → <span class="mono">GGUF</span> + concurrencia estricta (<span class="mono">asyncio</span> / <span class="mono">C++</span>) + reglas formales.
+          </div>
+        </article>
+      </div>
+
+      <!-- Bloques de Requerimientos Clave (Explicación Sencilla Arriba + Tecnicismo Debajo) -->
+      <div class="neu-surface" style="padding: 1.25rem;">
+        <h3 style="margin: 0 0 0.25rem; font-size: 1rem; font-weight: 800;">
+          Requerimientos Técnicos Esenciales del Sistema
+        </h3>
+        <p class="plain-text-sm" style="margin-bottom: 0.9rem;">
+          Lo mínimo indispensable para que los 5 agentes trabajen ordenados, sin choques ni gastos innecesarios.
+        </p>
+
+        <div class="grid-3">
+          <div class="neu-card" style="padding: 1rem;">
+            <span class="pill pill-olive" style="margin-bottom: 0.4rem;">CONCURRENCIA Y POO</span>
+            <h4 style="margin: 0 0 0.25rem; font-size: 0.9rem; font-weight: 800;">Orden sin atascos</h4>
+            <p class="plain-text-sm">Cada agente tiene su clase y toma turnos ordenados sin pisarse ni bloquearse.</p>
+            <div class="tech-note">
+              <span class="tech-badge">Tecnicismo</span>
+              Clases <span class="mono">AgentBase</span> (POO), <span class="mono">asyncio.Queue</span>, <span class="mono">Semaphore</span> y <span class="mono">Lock</span> (sin SQLite como cuello de botella).
+            </div>
+          </div>
+
+          <div class="neu-card" style="padding: 1rem;">
+            <span class="pill pill-aventurine" style="margin-bottom: 0.4rem;">CONTRATOS Y APIs</span>
+            <h4 style="margin: 0 0 0.25rem; font-size: 0.9rem; font-weight: 800;">Solo datos exactos y avisos</h4>
+            <p class="plain-text-sm">Se envían solo los campos necesarios por REST, avisos automáticos y tablero en vivo.</p>
+            <div class="tech-note">
+              <span class="tech-badge">Tecnicismo</span>
+              Esquemas <span class="mono">Pydantic</span> + <span class="mono">FastAPI</span> (<span class="mono">POST /tasks</span>, <span class="mono">GET /tasks/{id}</span>) + Webhooks + <span class="mono">WS /ws/events</span>.
+            </div>
+          </div>
+
+          <div class="neu-card" style="padding: 1rem;">
+            <span class="pill pill-amber" style="margin-bottom: 0.4rem;">SCRIPTS, MCP Y HERMES</span>
+            <h4 style="margin: 0 0 0.25rem; font-size: 0.9rem; font-weight: 800;">Trabajo fijo y seguimiento visual</h4>
+            <p class="plain-text-sm">Scripts específicos ejecutan la tarea y mueven la tarjeta en Hermes mientras se prueba en Postman.</p>
+            <div class="tech-note">
+              <span class="tech-badge">Tecnicismo</span>
+              Herramientas <span class="mono">MCP</span> + <span class="mono">scripts/*.py</span> en lista blanca (<span class="mono">run_script_cli.py</span>) + <span class="mono">Hermes</span> Kanban + colección <span class="mono">Postman</span> + <span class="mono">Kaggle LoRA → GGUF</span> + <span class="mono">Docker/SSH</span>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PESTAÑA 3: ÁRBOL MONTECARLO Y HERRAMIENTAS
+         ===================================================================== -->
+    <section id="panel-3" role="tabpanel" aria-labelledby="tab-3" class="hidden" style="display: flex; flex-direction: column; gap: 1.2rem;">
+      <!-- Árbol Visual Tipo Montecarlo + Simulación Multi-Prueba -->
+      <div class="neu-surface" style="padding: 1.25rem;">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.85rem;">
+          <div>
+            <span class="pill pill-aventurine mono" style="margin-bottom: 0.35rem;">SIMULACIÓN PROBABILÍSTICA · MONTECARLO</span>
+            <h2 style="margin: 0; font-size: 1.12rem; font-weight: 800;">
+              Árbol de Posibilidades tipo Montecarlo y Elección de Herramientas
+            </h2>
+            <p class="plain-text-sm" style="margin-top: 0.25rem;">
+              Selecciona una rama de herramientas y corre cientos de simulaciones para comparar probabilidad de éxito, pausa por seguridad/ajuste y presión de costo.
+            </p>
+            <div class="tech-note">
+              <span class="tech-badge">Tecnicismo</span>
+              Árbol de decisión ramificado (<span class="mono">Local Ollama + APIs gratis</span> · <span class="mono">VPS Docker + Híbrido</span> · <span class="mono">Distribuido / Enterprise</span>) + muestreo Monte Carlo (<span class="mono">500–2,000</span> corridas).
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+            <label>Semilla <input id="seed" type="number" value="42" min="0" max="4294967295" step="1" style="width:8em;padding:8px" /></label>
+<button type="button" class="neu-btn" onclick="exportRun()">Descargar última corrida JSON</button>
+<button type="button" onclick="runMonteCarloSimulation(500)" class="neu-btn">
+              🎲 500 corridas
+            </button>
+            <button type="button" onclick="runMonteCarloSimulation(2000)" class="neu-btn neu-btn-primary">
+              ⚡ 2,000 corridas
+            </button>
+          </div>
+        </div>
+
+        <!-- Botones de Ramas -->
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.9rem;">
+          <button type="button" id="mc-btn-local" onclick="selectMcPath('local')" class="neu-btn neu-btn-primary is-active">
+            Rama A · Local Ollama + APIs Gratis (~$0–$5/mo)
+          </button>
+          <button type="button" id="mc-btn-vps" onclick="selectMcPath('vps')" class="neu-btn">
+            Rama B · VPS Docker + LLM Híbrido (~$15–$40/mo)
+          </button>
+          <button type="button" id="mc-btn-cloud" onclick="selectMcPath('cloud')" class="neu-btn">
+            Rama C · Distribuido / Enterprise ($500–$3,000+/mo)
+          </button>
+        </div>
+
+        <div class="grid-2">
+          <!-- Árbol SVG Ramificado -->
+          <div class="neu-well" style="padding: 0.75rem; overflow-x: auto;">
+            <svg viewBox="0 0 560 255" style="width: 100%; min-width: 430px; height: auto; display: block;" role="img" aria-label="Árbol visual de posibilidades tipo Montecarlo para herramientas">
+              <rect x="12" y="98" width="122" height="58" rx="14" fill="#3F5E38" />
+              <text x="73" y="122" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">IDEA DE MANNY</text>
+              <text x="73" y="139" text-anchor="middle" font-size="8.8" fill="#DFECDB" class="mono">5 Agentes + MCP</text>
+
+              <path id="svg-mc-line-local" d="M 134 114 C 175 114, 175 44, 214 44" fill="none" stroke="#107C63" stroke-width="3.5" />
+              <path id="svg-mc-line-vps" d="M 134 127 C 175 127, 175 127, 214 127" fill="none" stroke="#7E947A" stroke-width="2" stroke-dasharray="4 3" />
+              <path id="svg-mc-line-cloud" d="M 134 140 C 175 140, 175 210, 214 210" fill="none" stroke="#7E947A" stroke-width="2" stroke-dasharray="4 3" />
+
+              <g onclick="selectMcPath('local')" style="cursor: pointer;">
+                <rect id="svg-mc-box-local" x="214" y="18" width="154" height="52" rx="12" fill="#107C63" stroke="#0B6752" stroke-width="2" />
+                <text x="291" y="40" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">A · Ollama + Gratis</text>
+                <text x="291" y="56" text-anchor="middle" font-size="8.5" fill="#DCF5ED" class="mono">Éxito 82% · ~$0–$5/mo</text>
+              </g>
+
+              <g onclick="selectMcPath('vps')" style="cursor: pointer;">
+                <rect id="svg-mc-box-vps" x="214" y="101" width="154" height="52" rx="12" fill="#E8EFE4" stroke="#3F5E38" stroke-width="1.6" />
+                <text x="291" y="123" text-anchor="middle" font-size="10" font-weight="800" fill="#162219">B · VPS + Híbrido</text>
+                <text x="291" y="139" text-anchor="middle" font-size="8.5" fill="#394D3F" class="mono">Éxito 91% · ~$15–$40/mo</text>
+              </g>
+
+              <g onclick="selectMcPath('cloud')" style="cursor: pointer;">
+                <rect id="svg-mc-box-cloud" x="214" y="184" width="154" height="52" rx="12" fill="#E8EFE4" stroke="#9E6B24" stroke-width="1.6" />
+                <text x="291" y="206" text-anchor="middle" font-size="10" font-weight="800" fill="#162219">C · Enterprise</text>
+                <text x="291" y="222" text-anchor="middle" font-size="8.5" fill="#394D3F" class="mono">Éxito 95% · $500–$3k+</text>
+              </g>
+
+              <line x1="368" y1="44" x2="410" y2="32" stroke="#107C63" stroke-width="2" />
+              <line x1="368" y1="44" x2="410" y2="64" stroke="#9E6B24" stroke-width="1.6" stroke-dasharray="3 3" />
+
+              <line x1="368" y1="127" x2="410" y2="115" stroke="#3F5E38" stroke-width="2" />
+              <line x1="368" y1="127" x2="410" y2="147" stroke="#9E6B24" stroke-width="1.6" stroke-dasharray="3 3" />
+
+              <line x1="368" y1="210" x2="410" y2="198" stroke="#9E6B24" stroke-width="2" />
+              <line x1="368" y1="210" x2="410" y2="228" stroke="#5A7060" stroke-width="1.6" stroke-dasharray="3 3" />
+
+              <rect x="410" y="16" width="138" height="27" rx="8" fill="#D5EFE6" />
+              <text x="479" y="33" text-anchor="middle" font-size="8.4" font-weight="800" fill="#0B6752" class="mono">MVP listo hoy ($0)</text>
+              <rect x="410" y="49" width="138" height="26" rx="8" fill="#F2E6D0" />
+              <text x="479" y="66" text-anchor="middle" font-size="8.4" font-weight="700" fill="#845718" class="mono">Límite RAM de PC</text>
+
+              <rect x="410" y="100" width="138" height="27" rx="8" fill="#DFECDB" />
+              <text x="479" y="117" text-anchor="middle" font-size="8.4" font-weight="800" fill="#3F5E38" class="mono">24/7 con control</text>
+              <rect x="410" y="133" width="138" height="26" rx="8" fill="#F2E6D0" />
+              <text x="479" y="150" text-anchor="middle" font-size="8.4" font-weight="700" fill="#845718" class="mono">Vigilar tokens API</text>
+
+              <rect x="410" y="183" width="138" height="27" rx="8" fill="#DFECDB" />
+              <text x="479" y="200" text-anchor="middle" font-size="8.4" font-weight="800" fill="#162219" class="mono">Alta capacidad</text>
+              <rect x="410" y="215" width="138" height="25" rx="8" fill="#E3E8E1" />
+              <text x="479" y="231" text-anchor="middle" font-size="8.4" font-weight="700" fill="#5A7060" class="mono">Costo alto si escala</text>
+            </svg>
+          </div>
+
+          <!-- Lectura de Escenario + Gráfica SVG de Distribución Montecarlo -->
+          <div class="neu-well" style="padding: 0.95rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem;">
+            <div>
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.4rem;">
+                <strong id="mc-detail-title" style="font-size: 0.98rem;"></strong>
+                <span id="mc-detail-cost" class="pill pill-aventurine mono"></span>
+              </div>
+              <p id="mc-detail-plain" class="plain-text-sm" style="margin-top: 0.4rem; color: var(--teds-ink); font-weight: 600;"></p>
+              <div id="mc-detail-tech" class="tech-note"></div>
+            </div>
+
+            <div class="stat-tile">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.4rem;">
+                <span id="mc-sim-counter" style="font-size: 0.74rem; font-weight: 800;">Simulación base (500 corridas)</span>
+                <span id="mc-sim-pcts" class="mono" style="font-size: 0.72rem; font-weight: 800; color: #0B6752;"></span>
+              </div>
+              <svg viewBox="0 0 420 28" style="width: 100%; height: auto; display: block;" role="img" aria-label="Distribución visual de resultados exitosos, ajustes y presión de costo">
+                <rect x="0" y="5" width="420" height="18" rx="9" fill="#CBD5C6" />
+                <rect id="mc-seg-ok" x="0" y="5" width="340" height="18" rx="9" fill="#107C63" />
+                <rect id="mc-seg-adj" x="340" y="5" width="54" height="18" fill="#9E6B24" />
+                <rect id="mc-seg-cost" x="394" y="5" width="26" height="18" rx="9" fill="#5A7060" />
+              </svg>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.4rem; font-size: 0.69rem; font-weight: 700; color: var(--teds-ink-secondary);">
+                <span><strong style="color: #107C63;">■</strong> Éxito determinista</span>
+                <span><strong style="color: #9E6B24;">■</strong> Pausa Gatekeeper / ajuste</span>
+                <span><strong style="color: #5A7060;">■</strong> Límite / sobrecosto</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Matriz Comparativa de Escenarios -->
+        <div class="matrix-table-wrap" style="margin-top: 0.95rem;">
+          <table class="neu-matrix" aria-label="Matriz comparativa de escenarios de herramientas">
+            <thead>
+              <tr>
+                <th>Escenario</th>
+                <th>Costo Aprox.</th>
+                <th>Latencia / Ritmo</th>
+                <th>Riesgo Principal</th>
+                <th>Mejor Momento</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Rama A · Local Ollama + APIs gratis</strong></td>
+                <td class="mono">~$0–$5/mo</td>
+                <td>Rápida en red local</td>
+                <td>Memoria RAM / CPU del equipo</td>
+                <td>MVP y demo inmediata con Manny</td>
+              </tr>
+              <tr>
+                <td><strong>Rama B · VPS Docker + LLM Híbrido</strong></td>
+                <td class="mono">~$15–$40/mo</td>
+                <td>Continua 24/7</td>
+                <td>Gasto de tokens si hay prompts largos</td>
+                <td>Operación diaria estable en la nube</td>
+              </tr>
+              <tr>
+                <td><strong>Rama C · Distribuido / Enterprise</strong></td>
+                <td class="mono">$500–$3,000+/mo</td>
+                <td>Alta concurrencia</td>
+                <td>Costo fijo/variable elevado</td>
+                <td>Alto volumen y misión crítica</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Diferenciador Visual de Herramientas (Explicación Sencilla Arriba + Tecnicismo Debajo) -->
+      <div class="neu-surface" style="padding: 1.25rem;">
+        <h3 style="margin: 0 0 0.25rem; font-size: 1rem; font-weight: 800;">
+          Para Qué Sirve Cada Herramienta (Sin Confundirlas)
+        </h3>
+        <p class="plain-text-sm" style="margin-bottom: 0.95rem;">
+          Cada pieza cumple un papel distinto: unas piensan, otras ordenan tareas, otras mueven el tablero y otras hacen el trabajo físico.
+        </p>
+
+        <div class="grid-3">
+          <div class="neu-card" style="padding: 1rem;">
+            <span class="pill pill-aventurine" style="margin-bottom: 0.45rem;">CEREBRO EN TU EQUIPO</span>
+            <h4 style="margin: 0 0 0.25rem; font-size: 0.92rem; font-weight: 800;">Asistente local sin pagar por mensaje</h4>
+            <p class="plain-text-sm">Lee lo que pides y acomoda los datos sin cobrar por cada prueba, y puedes entrenarlo gratis.</p>
+            <div class="tech-note">
+              <span class="tech-badge">Tecnicismo</span>
+              <span class="mono">Ollama</span> + <span class="mono">GGUF</span> (3B–7B), <span class="mono">temperature=0</span>, <span class="mono">Kaggle LoRA</span> + APIs nube selectivas.
+            </div>
+          </div>
+
+          <div class="neu-card" style="padding: 1rem;">
+            <span class="pill pill-olive" style="margin-bottom: 0.45rem;">TABLERO DE AVANCE</span>
+            <h4 style="margin: 0 0 0.25rem; font-size: 0.92rem; font-weight: 800;">Ver qué está hecho, en curso o atorado</h4>
+            <p class="plain-text-sm">Funciona como un pizarrón de tarjetas para no perder el hilo de cada encargo.</p>
+            <div class="tech-note">
+              <span class="tech-badge">Tecnicismo</span>
+              Tablero Kanban <span class="mono">Hermes</span> conectado vía <span class="mono">MCP</span> / webhooks + pruebas en <span class="mono">Postman</span>.
+            </div>
+          </div>
+
+          <div class="neu-card" style="padding: 1rem;">
+            <span class="pill pill-amber" style="margin-bottom: 0.45rem;">CONEXIONES Y MANOS</span>
+            <h4 style="margin: 0 0 0.25rem; font-size: 0.92rem; font-weight: 800;">Puentes rápidos, avisos y scripts fijos</h4>
+            <p class="plain-text-sm">Reciben órdenes, avisan al terminar y corren rutinas exactas sin inventar nada.</p>
+            <div class="tech-note">
+              <span class="tech-badge">Tecnicismo</span>
+              <span class="mono">FastAPI</span> REST, <span class="mono">WebSockets</span>, <span class="mono">Webhooks</span>, <span class="mono">asyncio</span>/<span class="mono">C++</span> y <span class="mono">scripts/*.py</span>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    'use strict';
+    let mannyMode='local', currentStepIdx=0, activePhilosopherIdx=0;
+    let philPaused=false, deadlockSimulated=false, philSpeedMult=1, philTimer=null;
+    let selectedEngLevel=1, currentMcKey='local', globalStageIdx=0;
+    let globalAutoSim=true, globalStageTimer=null;
+    function launch(key){
+      selectE2eScenario(key);
+      runFullEndToEndPipeline();
+      document.getElementById('stage-section-3').scrollIntoView({block:'start'});
+    }
+    function switchTab(tab){
+      for (let n=1;n<=3;n++){
+        const button=document.getElementById('tab-'+n);
+        button.classList.toggle('active',n===tab);
+        button.setAttribute('aria-selected',String(n===tab));
+        document.getElementById('panel-'+n).classList.toggle('hidden',n!==tab);
+      }
+    }
+    function seedValue(){
+      const field=document.getElementById('seed');
+      if(!field.checkValidity() || !field.value) field.value='42';
+      return Number(field.value);
+    }
+    function sample(key,trials,seed){
+      const data=MC_PATHS_DATA[key];
+      let state=seed, success=0, adjust=0;
+      for(let i=0;i<trials;i++){
+        state=(Math.imul(1664525,state)+1013904223)>>>0;
+        const r=state/4294967296;
+        if(r<data.pOk) success++;
+        else if(r<data.pOk+data.pAdj) adjust++;
+      }
+      return {key,trials,seed,success,adjust,extra:trials-success-adjust};
+    }
+    function exportRun(){
+      const file=new Blob([JSON.stringify(lastRun,null,2)],{type:'application/json'});
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(file);
+      a.download='montecarlo-'+lastRun.key+'-'+lastRun.seed+'.json';
+      a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+    }
+    let lastRun;
+    function getPhilIconSvg(name,color){
+      const paths={
+        crown:'M-9 -5 L-4 0 0 -8 4 0 9 -5 7 6 -7 6 Z',
+        filter:'M-9 -7 H9 L2 1 V6 L-2 9 V1 Z',
+        scale:'M0 -8 V8 M-6 8 H6 M-8 -5 H8 M-6 -5 L-10 3 H-2 Z M6 -5 L2 3 H10 Z',
+        wrench:'M-8 6 L1 -3 Q0 -10 7 -9 L4 -5 6 -3 10 -6 Q10 1 3 0 L-6 9 Z',
+        shield:'M0 -9 L8 -6 Q9 5 0 10 Q-9 5 -8 -6 Z M-4 0 L-1 3 4 -3'
+      };
+      return '<path d="'+paths[name]+'" fill="none" stroke="'+color+'" stroke-width="1.7" stroke-linejoin="round"/>';
+    }
+
+    /* =====================================================================
+       DATOS ETAPA 1 · DECISIÓN DE MANNY (LOCAL VS VPS DOCKER VS NUBE 24/7)
+       ===================================================================== */
+    const MANNY_MODES = {
+      local: {
+        badge: "ELECCIÓN ACTUAL: LOCAL (PC · ~$0 · BAJA LATENCIA)",
+        plain: "Manny elige correrlo en su compu para probar rápido, tener control total y gastar casi $0 al mes.",
+        tech: "Configuración runtime_mode='local': OLLAMA_BASE_URL=http://localhost:11434, modelo qwen2.5:3b (GGUF desde Kaggle LoRA), temperature=0.0, sin costo por token.",
+        code: {
+          decision_by: "Manny Mac",
+          runtime_mode: "local",
+          monthly_cost_estimate_usd: "~$0 - $5",
+          always_on_24_7: false,
+          llm_endpoint: "http://localhost:11434/api/chat",
+          model: "qwen2.5:3b (GGUF)",
+          temperature: 0.0
+        }
+      },
+      vps_docker: {
+        badge: "ELECCIÓN ACTUAL: VPS + DOCKER (SSH · ~$15–$40/MO)",
+        plain: "Primero se arma y prueba en local para asegurar librerías, y luego se despliega por SSH en un VPS con Docker.",
+        tech: "Configuración runtime_mode='vps_docker': prueba local → build/push imagen → ssh user@vps → docker compose up -d con Hermes MCP y endpoints FastAPI.",
+        code: {
+          decision_by: "Manny Mac",
+          runtime_mode: "vps_docker",
+          monthly_cost_estimate_usd: "~$15 - $40 (VPS Hostinger + uso medido)",
+          always_on_24_7: true,
+          transport: "ssh + docker compose",
+          mcp_targets: ["hermes_mcp.py", "executor_mcp.py"]
+        }
+      },
+      cloud_24_7: {
+        badge: "ELECCIÓN ACTUAL: NUBE 24/7 HÍBRIDA (CONTINUA)",
+        plain: "Manny elige dejarlo prendido las 24 horas combinando cerebro local o ligero con apoyo de nube solo en tareas complejas.",
+        tech: "Configuración runtime_mode='cloud_24_7': orquestación selectiva + obreros locales/VPS + payloads mínimos Pydantic para evitar disparos de tokens.",
+        code: {
+          decision_by: "Manny Mac",
+          runtime_mode: "cloud_24_7",
+          monthly_cost_estimate_usd: "~$15 - $45+ (según volumen y modelo)",
+          always_on_24_7: true,
+          orchestrator_strategy: "hybrid_minimal_payloads",
+          token_guard: "no_full_history_passthrough"
+        }
+      }
+    };
+
+    function chooseMannyMode(modeKey) {
+      mannyMode = modeKey;
+      const modeData = MANNY_MODES[modeKey] || MANNY_MODES.local;
+
+      ["local", "vps_docker", "cloud_24_7"].forEach((k) => {
+        const btnId = k === "local" ? "btn-mode-local" : (k === "vps_docker" ? "btn-mode-vps" : "btn-mode-cloud");
+        const boxId = k === "local" ? "svg-box-local" : (k === "vps_docker" ? "svg-box-vps" : "svg-box-cloud");
+        const lineId = k === "local" ? "svg-branch-local" : (k === "vps_docker" ? "svg-branch-vps" : "svg-branch-cloud");
+
+        const btn = document.getElementById(btnId);
+        const box = document.getElementById(boxId);
+        const line = document.getElementById(lineId);
+        const selected = k === modeKey;
+
+        if (btn) {
+          btn.classList.toggle("neu-btn-primary", selected);
+          btn.classList.toggle("is-active", selected);
+        }
+        if (line) {
+          line.setAttribute("stroke", selected ? "#107C63" : "#7E947A");
+          line.setAttribute("stroke-width", selected ? "3.5" : "2");
+          if (selected) {
+            line.setAttribute("stroke-dasharray", "7 7");
+            line.classList.add("anim-dash");
+          } else {
+            line.setAttribute("stroke-dasharray", "5 5");
+            line.classList.remove("anim-dash");
+          }
+        }
+        if (box) {
+          box.setAttribute("fill", selected ? "#107C63" : "#E8EFE4");
+          const texts = box.parentNode.querySelectorAll("text");
+          if (texts[0]) texts[0].setAttribute("fill", selected ? "#FFFFFF" : "#162219");
+          if (texts[1]) texts[1].setAttribute("fill", selected ? "#E3F8F1" : "#394D3F");
+          if (texts[2]) texts[2].setAttribute("fill", selected ? "#C9EFE2" : "#3F5E38");
+        }
+      });
+
+      const tagEl = document.getElementById("svg-manny-choice-tag");
+      const plainEl = document.getElementById("stage1-plain");
+      const techEl = document.getElementById("stage1-tech");
+      const codeEl = document.getElementById("stage1-code");
+
+      if (tagEl) tagEl.textContent = modeData.badge;
+      if (plainEl) plainEl.textContent = modeData.plain;
+      if (techEl) techEl.innerHTML = `<span class="tech-badge">Tecnicismo</span>${modeData.tech}`;
+      if (codeEl) codeEl.textContent = JSON.stringify(modeData.code, null, 2);
+    }
+
+    /* =====================================================================
+       DATOS ETAPA 2 · CENA DE LOS FILÓSOFOS (CONCURRENCIA Y SEMÁFOROS)
+       ===================================================================== */
+    const PHILOSOPHERS = [
+      {
+        id: "A1",
+        rolePlain: "Jefe",
+        name: "A1 · Orquestador",
+        icon: "crown",
+        resource: "F1 · Cola de Tareas",
+        plain: "Recibe el encargo, crea el folio y reparte solo los datos mínimos.",
+        tech: "OrchestratorAgent → publica en a2_ingestor sin arrastrar contexto."
+      },
+      {
+        id: "A2",
+        rolePlain: "Lector",
+        name: "A2 · Ingestor",
+        icon: "filter",
+        resource: "F2 · Semáforo LLM",
+        plain: "Limpia la petición y separa los parámetros exactos que hacen falta.",
+        tech: "IngestorAgent → Ollama (temp=0.0, seed=42) bajo llm_semaphore."
+      },
+      {
+        id: "A3",
+        rolePlain: "Riesgo",
+        name: "A3 · Analista",
+        icon: "scale",
+        resource: "F3 · Evaluador",
+        plain: "Estima pasos, calcula riesgo y mide confianza antes de ejecutar.",
+        tech: "AnalystAgent → emite AnalysisPayload acotado [0.0..1.0]."
+      },
+      {
+        id: "A4",
+        rolePlain: "Revisor",
+        name: "A4 · Verificador",
+        icon: "wrench",
+        resource: "F4 · Semáforo MCP",
+        plain: "Revisa por su cuenta si la acción está permitida y si el script existe.",
+        tech: "VerifierAgent → ExecutorMCPTool.check_resources() bajo mcp_semaphore."
+      },
+      {
+        id: "A5",
+        rolePlain: "Guardián",
+        name: "A5 · Gatekeeper",
+        icon: "shield",
+        resource: "F5 · Lock Hermes",
+        plain: "Aplica el freno de seguridad, corre el script y mueve la tarjeta en Hermes.",
+        tech: "GatekeeperAgent → reglas duras + hermes_lock + job_*.py."
+      }
+    ];
+
+    function renderPhilosophersScene() {
+      const phil = PHILOSOPHERS[activePhilosopherIdx] || PHILOSOPHERS[0];
+      const pill = document.getElementById("phil-turn-pill");
+      const centerStatus = document.getElementById("phil-center-status");
+      const livePlain = document.getElementById("phil-live-plain");
+      const liveTech = document.getElementById("phil-live-tech");
+      const stage2Code = document.getElementById("stage2-code");
+      const sceneCard = document.getElementById("philosophers-scene-card");
+
+      if (sceneCard) {
+        sceneCard.classList.toggle("paused-anim", philPaused);
+      }
+
+      if (pill) {
+        pill.textContent = deadlockSimulated
+          ? "ALERTA: TODOS PIDEN FICHA A LA VEZ (RIESGO DEADLOCK)"
+          : `TURNO ACTIVO: ${phil.name.toUpperCase()}`;
+      }
+
+      if (centerStatus) {
+        centerStatus.textContent = deadlockSimulated ? "DEADLOCK" : "ORDEN OK";
+        centerStatus.setAttribute("fill", deadlockSimulated ? "#845718" : "#0B6752");
+      }
+
+      const seatsLayer = document.getElementById("phil-seats-layer");
+      const forksLayer = document.getElementById("phil-forks-layer");
+
+      const cx = 260;
+      const cy = 165;
+      const seatRadius = 114;
+      const forkRadius = 82;
+
+      const coords = PHILOSOPHERS.map((_p, idx) => {
+        const angle = -Math.PI / 2 + (idx * 2 * Math.PI) / PHILOSOPHERS.length;
+        return {
+          x: cx + seatRadius * Math.cos(angle),
+          y: cy + seatRadius * Math.sin(angle)
+        };
+      });
+
+      if (forksLayer) {
+        forksLayer.innerHTML = PHILOSOPHERS.map((p, idx) => {
+          const fAngle = -Math.PI / 2 + ((idx + 0.5) * 2 * Math.PI) / PHILOSOPHERS.length;
+          const baseX = cx + forkRadius * Math.cos(fAngle);
+          const baseY = cy + forkRadius * Math.sin(fAngle);
+
+          let tx = baseX;
+          let ty = baseY;
+          if (!deadlockSimulated) {
+            const targetSeat = coords[activePhilosopherIdx];
+            tx = baseX + (targetSeat.x - baseX) * 0.28;
+            ty = baseY + (targetSeat.y - baseY) * 0.28;
+          }
+
+          const held = deadlockSimulated || idx === activePhilosopherIdx;
+          const fill = deadlockSimulated ? "#EFE2CA" : (held ? "#CFEBE3" : "#E6EDE2");
+          const stroke = deadlockSimulated ? "#9E6B24" : (held ? "#107C63" : "#6B8A63");
+
+          return `
+            <g transform="translate(${tx.toFixed(1)}, ${ty.toFixed(1)})" class="${philPaused ? '' : 'anim-float'}">
+              <circle r="13" fill="${fill}" stroke="${stroke}" stroke-width="2" />
+              <text y="3.5" text-anchor="middle" font-size="8.2" font-weight="800" fill="#162219" class="mono">F${idx + 1}</text>
+            </g>
+          `;
+        }).join("");
+      }
+
+      if (seatsLayer) {
+        seatsLayer.innerHTML = PHILOSOPHERS.map((p, idx) => {
+          const { x, y } = coords[idx];
+          const isTurn = !deadlockSimulated && idx === activePhilosopherIdx;
+          const fill = deadlockSimulated ? "#EFE2CA" : (isTurn ? "#107C63" : "#EAF0E7");
+          const stroke = deadlockSimulated ? "#9E6B24" : (isTurn ? "#0B6752" : "#6B8A63");
+          const labelFill = isTurn ? "#FFFFFF" : "#162219";
+          const subFill = isTurn ? "#D9F5EC" : "#394D3F";
+
+          return `
+            <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})" onclick="selectPhilosopherTurn(${idx})" style="cursor: pointer;">
+              ${isTurn ? `<circle r="31" fill="none" stroke="#107C63" stroke-width="2.5" class="anim-ring" />` : ""}
+              <circle r="26" fill="${fill}" stroke="${stroke}" stroke-width="2.2" />
+              <g transform="translate(0, -5)">
+                ${getPhilIconSvg(p.icon, isTurn ? "#FFFFFF" : "#162219")}
+              </g>
+              <text y="12" text-anchor="middle" font-size="8.5" font-weight="800" fill="${labelFill}" class="mono">${p.id}</text>
+              <text y="38" text-anchor="middle" font-size="8" font-weight="700" fill="${subFill}">${p.rolePlain}</text>
+            </g>
+          `;
+        }).join("");
+      }
+
+      const rosterEl = document.getElementById("phil-roster-list");
+      if (rosterEl) {
+        rosterEl.innerHTML = PHILOSOPHERS.map((p, idx) => {
+          const isTurn = !deadlockSimulated && idx === activePhilosopherIdx;
+          return `
+            <button type="button" onclick="selectPhilosopherTurn(${idx})"
+              class="neu-card ${isTurn ? 'is-selected' : ''}"
+              style="width: 100%; padding: 0.48rem 0.7rem; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; cursor: pointer;">
+              <div style="display: flex; align-items: center; gap: 0.6rem; min-width: 0;">
+                <span class="phil-badge-icon ${(!philPaused && isTurn) ? 'anim-float' : ''}">
+                  <svg width="18" height="18" viewBox="-12 -12 24 24" aria-hidden="true">
+                    ${getPhilIconSvg(p.icon, isTurn ? "#107C63" : "#162219")}
+                  </svg>
+                </span>
+                <div style="min-width: 0;">
+                  <div style="font-size: 0.8rem; font-weight: 800; color: var(--teds-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                    ${p.name} · <span class="mono" style="font-size: 0.7rem; color: var(--teds-accent-olive);">${p.resource}</span>
+                  </div>
+                  <div class="plain-text-sm" style="font-size: 0.72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                    ${p.plain}
+                  </div>
+                </div>
+              </div>
+              <span class="pill ${deadlockSimulated ? 'pill-amber' : (isTurn ? 'pill-aventurine' : 'pill-olive')}" style="padding: 0.14rem 0.48rem; font-size: 0.62rem; flex-shrink: 0;">
+                ${deadlockSimulated ? "ESPERA" : (isTurn ? "ACTIVO" : "LISTO")}
+              </span>
+            </button>
+          `;
+        }).join("");
+      }
+
+      if (livePlain) {
+        livePlain.textContent = deadlockSimulated
+          ? "Si todos toman una ficha y esperan la del vecino sin soltar, el sistema se queda trabado (deadlock). Con el semáforo y el orden de turnos, ese choque se evita."
+          : `${phil.name} (${phil.rolePlain}) toma ${phil.resource}: ${phil.plain}`;
+      }
+
+      if (liveTech) {
+        liveTech.innerHTML = deadlockSimulated
+          ? `<span class="tech-badge">Tecnicismo</span>Ciclo de espera circular sin orden de adquisición; se resuelve con <span class="mono">asyncio.Semaphore</span>, <span class="mono">asyncio.Lock</span> y timeouts/colas acotadas.`
+          : `<span class="tech-badge">Tecnicismo</span>${phil.tech}`;
+      }
+
+      if (stage2Code) {
+        stage2Code.textContent = JSON.stringify(
+          deadlockSimulated
+            ? {
+                concurrency_state: "DEADLOCK_RISK_SIMULATED",
+                held_tokens: ["F1", "F2", "F3", "F4", "F5"],
+                remedy: "ordered_resource_acquisition + asyncio.Semaphore"
+              }
+            : {
+                turn_index: activePhilosopherIdx + 1,
+                active_agent: phil.name,
+                acquired_token: phil.resource,
+                minimal_payload_fields: ["task_id", "action", "hermes_card_id"]
+              },
+          null,
+          2
+        );
+      }
+    }
+
+    function selectPhilosopherTurn(idx) {
+      deadlockSimulated = false;
+      const dlBtn = document.getElementById("btn-deadlock-toggle");
+      if (dlBtn) {
+        dlBtn.classList.add("neu-btn-primary");
+        dlBtn.innerHTML = "🛡️ Modo: Semáforo (Sin Deadlock)";
+      }
+      activePhilosopherIdx = idx;
+      renderPhilosophersScene();
+    }
+
+    function stepPhilosopherManual() {
+      deadlockSimulated = false;
+      activePhilosopherIdx = (activePhilosopherIdx + 1) % PHILOSOPHERS.length;
+      renderPhilosophersScene();
+    }
+
+    function toggleDeadlockDemo() {
+      deadlockSimulated = !deadlockSimulated;
+      const btn = document.getElementById("btn-deadlock-toggle");
+      if (btn) {
+        if (deadlockSimulated) {
+          btn.classList.remove("neu-btn-primary");
+          btn.innerHTML = "⚠️ Simulación: Riesgo Deadlock";
+        } else {
+          btn.classList.add("neu-btn-primary");
+          btn.innerHTML = "🛡️ Modo: Semáforo (Sin Deadlock)";
+        }
+      }
+      renderPhilosophersScene();
+    }
+
+    function togglePhilosopherMotion() {
+      philPaused = !philPaused;
+      const icon = document.getElementById("phil-toggle-icon");
+      const label = document.getElementById("phil-toggle-label");
+      if (icon) icon.textContent = philPaused ? "▶" : "❚❚";
+      if (label) label.textContent = philPaused ? "Reanudar" : "Pausar";
+      renderPhilosophersScene();
+    }
+
+    function cyclePhilosopherSpeed() {
+      const speeds = [
+        { mult: 1, ms: 1700, label: "Vel: 1x" },
+        { mult: 1.5, ms: 1100, label: "Vel: 1.5x" },
+        { mult: 2, ms: 750, label: "Vel: 2x" }
+      ];
+      const nextIdx = (speeds.findIndex((s) => s.mult === philSpeedMult) + 1) % speeds.length;
+      philSpeedMult = speeds[nextIdx].mult;
+      const btn = document.getElementById("phil-speed-btn");
+      if (btn) btn.textContent = speeds[nextIdx].label;
+      startPhilosopherTimer(speeds[nextIdx].ms);
+    }
+
+    function startPhilosopherTimer(intervalMs = 1700) {
+      if (philTimer) clearInterval(philTimer);
+      philTimer = setInterval(() => {
+        if (!philPaused && !deadlockSimulated) {
+          activePhilosopherIdx = (activePhilosopherIdx + 1) % PHILOSOPHERS.length;
+          renderPhilosophersScene();
+        }
+      }, intervalMs);
+    }
+
+    /* =====================================================================
+       DATOS Y SIMULACIÓN COMPLETA ETAPA 3 · 5 AGENTES + HERMES + POSTMAN/WS
+       ===================================================================== */
+    const E2E_SCENARIOS = {
+      safe: {
+        id: "safe",
+        label: "ESCENARIO 1 · PROTOTIPO SEGURO",
+        taskId: "t101-mvp",
+        cardId: "TARJETA-101",
+        goal: "Preparar prototipo del worker de Hermes y revisar que todo esté listo",
+        action: "prepare_prototype",
+        params: { module: "hermes_worker", runtime: "asyncio" },
+        riskScore: 0.16,
+        confidence: 0.93,
+        resourcesReady: true,
+        requiresApprovalPause: false,
+        forceReject: false
+      },
+      approval: {
+        id: "approval",
+        label: "ESCENARIO 2 · PAUSA GATEKEEPER",
+        taskId: "t204-rev",
+        cardId: "TARJETA-204",
+        goal: "Generar resumen de investigación con revisión humana previa",
+        action: "research_summary",
+        params: { topic: "mcp_webhooks_hermes", scope: "mvp_review" },
+        riskScore: 0.42,
+        confidence: 0.86,
+        resourcesReady: true,
+        requiresApprovalPause: true,
+        forceReject: false
+      },
+      blocked: {
+        id: "blocked",
+        label: "ESCENARIO 3 · RIESGO ALTO BLOQUEADO",
+        taskId: "t309-blk",
+        cardId: "TARJETA-309",
+        goal: "Diagnóstico con umbral de riesgo por encima de la regla determinista",
+        action: "run_diagnostic",
+        params: { check_ollama: true },
+        riskScore: 0.84,
+        confidence: 0.51,
+        resourcesReady: true,
+        requiresApprovalPause: false,
+        forceReject: true
+      }
+    };
+
+    let currentE2eScenarioKey = "safe";
+    let awaitingGatekeeperDecision = false;
+    let pipelineRunnerTimer = null;
+    let wsEventLines = [];
+
+    function buildScenarioSteps(sc) {
+      const finalStatus = sc.requiresApprovalPause && awaitingGatekeeperDecision ? "AWAITING_APPROVAL" : sc.forceReject ? "REJECTED" : "COMPLETED";
+      const finalHermesCol = sc.forceReject ? "TARJETA · RECHAZADA" : "TARJETA · TERMINADA";
+
+      return [
+        {
+          step: 1,
+          shortCode: "1 · POSTMAN",
+          shortLabel: "POST /tasks",
+          hermesBadge: `${sc.cardId} · POR HACER`,
+          dataBadge: "TaskCreateRequest",
+          kanbanCol: "BACKLOG",
+          title: "1. Entra la orden por POST /tasks (Postman)",
+          plain: "Se envía la orden inicial con parámetros mínimos; el servidor responde 202 y abre la tarjeta en Hermes.",
+          tech: "FastAPI POST /tasks valida TaskCreateRequest con Pydantic, crea task_id y publica en cola a1_orchestrator.",
+          inSchema: "Postman JSON",
+          outSchema: "OrchestratorPayload",
+          wsMsg: `[WS] task_created | task_id=${sc.taskId} | status=QUEUED`,
+          payload: {
+            task_id: sc.taskId,
+            goal: sc.goal,
+            action: sc.action,
+            hermes_card_id: sc.cardId,
+            auto_approve_low_risk: !sc.requiresApprovalPause && !sc.forceReject
+          }
+        },
+        {
+          step: 2,
+          shortCode: "2 · AGENTE 1",
+          shortLabel: "Orquestador",
+          hermesBadge: `${sc.cardId} · EN CURSO`,
+          dataBadge: "OrchestratorPayload",
+          kanbanCol: "INGESTED",
+          title: "2. Agente 1 · Orquestador enruta sin historial largo",
+          plain: "Mueve la tarjeta a 'En curso' y despacha únicamente los campos necesarios hacia el Agente 2.",
+          tech: "OrchestratorAgent llama HermesMCPTool.move_card() bajo hermes_lock y publica en cola a2_ingestor.",
+          inSchema: "OrchestratorPayload",
+          outSchema: "OrchestratorPayload",
+          wsMsg: `[WEBHOOK -> HERMES] card=${sc.cardId} column=IN_PROGRESS | stage=a1_orchestrator`,
+          payload: {
+            task_id: sc.taskId,
+            goal: sc.goal,
+            action: sc.action,
+            hermes_card_id: sc.cardId
+          }
+        },
+        {
+          step: 3,
+          shortCode: "3 · AGENTE 2",
+          shortLabel: "Ingestor (LLM)",
+          hermesBadge: `${sc.cardId} · INGESTED`,
+          dataBadge: "IngestPayload",
+          kanbanCol: "INGESTED",
+          title: "3. Agente 2 · Ingestor limpia y extrae parámetros",
+          plain: "Convierte la instrucción en parámetros estructurados limpios para que los siguientes pasos sean exactos.",
+          tech: "IngestorAgent usa modelo local (Ollama qwen2.5:3b, temp=0.0, seed=42) bajo llm_semaphore → IngestPayload.",
+          inSchema: "OrchestratorPayload",
+          outSchema: "IngestPayload",
+          wsMsg: `[WS] task_updated | stage=a2_ingestor | status=INGESTED | action=${sc.action}`,
+          payload: {
+            task_id: sc.taskId,
+            clean_objective: sc.goal,
+            action: sc.action,
+            parameters: sc.params,
+            hermes_card_id: sc.cardId
+          }
+        },
+        {
+          step: 4,
+          shortCode: "4 · AGENTE 3",
+          shortLabel: "Analista",
+          hermesBadge: `${sc.cardId} · ANALYZED`,
+          dataBadge: "AnalysisPayload",
+          kanbanCol: "ANALYZED",
+          title: "4. Agente 3 · Analista mide riesgo y confianza",
+          plain: "Calcula pasos estimados, nivel de riesgo y grado de confianza antes de permitir ejecución.",
+          tech: "AnalystAgent emite AnalysisPayload con risk_score y confidence acotados en [0.0..1.0].",
+          inSchema: "IngestPayload",
+          outSchema: "AnalysisPayload",
+          wsMsg: `[WS] task_updated | stage=a3_analyst | risk_score=${sc.riskScore} | confidence=${sc.confidence}`,
+          payload: {
+            task_id: sc.taskId,
+            clean_objective: sc.goal,
+            action: sc.action,
+            parameters: sc.params,
+            estimated_steps: 3,
+            risk_score: sc.riskScore,
+            confidence: sc.confidence,
+            hermes_card_id: sc.cardId
+          }
+        },
+        {
+          step: 5,
+          shortCode: "5 · AGENTE 4",
+          shortLabel: "Verificador MCP",
+          hermesBadge: `${sc.cardId} · VERIFIED`,
+          dataBadge: "VerificationPayload",
+          kanbanCol: "VERIFIED",
+          title: "5. Agente 4 · Verificador comprueba recursos y scripts",
+          plain: "Valida de forma fija que la acción esté en lista blanca y el script esté listo para ejecutarse.",
+          tech: "VerifierAgent invoca ExecutorMCPTool.check_resources() bajo mcp_semaphore sin depender de LLM.",
+          inSchema: "AnalysisPayload",
+          outSchema: "VerificationPayload",
+          wsMsg: `[MCP] check_resources(${sc.action}) -> resources_ready=${sc.resourcesReady}`,
+          payload: {
+            task_id: sc.taskId,
+            clean_objective: sc.goal,
+            action: sc.action,
+            parameters: sc.params,
+            risk_score: sc.riskScore,
+            confidence: sc.confidence,
+            resources_ready: sc.resourcesReady,
+            verification_notes: `Runner scripts/run_script_cli.py verificado para '${sc.action}'.`,
+            hermes_card_id: sc.cardId
+          }
+        },
+        {
+          step: 6,
+          shortCode: "6 · AGENTE 5",
+          shortLabel: sc.forceReject ? "Bloqueado" : (sc.requiresApprovalPause ? "Gatekeeper" : "Ejecuta Script"),
+          hermesBadge: sc.requiresApprovalPause && awaitingGatekeeperDecision
+            ? `${sc.cardId} · AWAITING_APPROVAL`
+            : `${sc.cardId} · ${finalHermesCol}`,
+          dataBadge: sc.requiresApprovalPause && awaitingGatekeeperDecision
+            ? "AWAITING_APPROVAL"
+            : `TaskResult (${finalStatus})`,
+          kanbanCol: "FINAL",
+          title: sc.forceReject
+            ? "6. Agente 5 · Ejecución rechazada"
+            : (sc.requiresApprovalPause && awaitingGatekeeperDecision
+              ? "6. Agente 5 · Gatekeeper en pausa esperando decisión"
+              : "6. Agente 5 · Gatekeeper aprueba, corre script y cierra en Hermes"),
+          plain: sc.forceReject
+            ? "El Guardián detiene la ejecución por política o decisión humana."
+            : (sc.requiresApprovalPause && awaitingGatekeeperDecision
+              ? "El Guardián pausó el flujo en AWAITING_APPROVAL para que apruebes o rechaces desde Postman o aquí mismo."
+              : "Pasa las reglas del Guardián, ejecuta el script en subproceso, mueve la tarjeta a DONE y manda el Webhook/WS."),
+          tech: "GatekeeperAgent evalúa reglas deterministas, ejecuta scripts/*.py vía asyncio.create_subprocess_exec, actualiza Hermes y notifica por WS/Webhook.",
+          inSchema: "VerificationPayload",
+          outSchema: `TaskResult (${finalStatus})`,
+          wsMsg: sc.forceReject
+            ? `[GATEKEEPER] BLOQUEADO risk_score=${sc.riskScore} > 0.65 | status=REJECTED`
+            : (sc.requiresApprovalPause && awaitingGatekeeperDecision
+              ? `[GATEKEEPER] PAUSA AWAITING_APPROVAL -> POST /gatekeeper/${sc.taskId}/decision`
+              : `[WEBHOOK OUT] task_id=${sc.taskId} status=COMPLETED | script_ok=true`),
+          payload: sc.forceReject
+            ? {
+                task_id: sc.taskId,
+                status: "REJECTED",
+                hermes_column: "REJECTED",
+                error: "Acción rechazada por política o revisión humana."
+              }
+            : {
+                task_id: sc.taskId,
+                status: awaitingGatekeeperDecision && sc.requiresApprovalPause ? "AWAITING_APPROVAL" : "COMPLETED",
+                hermes_column: awaitingGatekeeperDecision && sc.requiresApprovalPause ? "AWAITING_APPROVAL" : "DONE",
+                action_executed: awaitingGatekeeperDecision ? null : sc.action,
+                parameters: sc.params
+              }
+        }
+      ];
+    }
+
+    function pushWsEvent(line) {
+      const ts = new Date().toLocaleTimeString("es-MX", { hour12: false });
+      wsEventLines.push(`[${ts}] ${line}`);
+      if (wsEventLines.length > 18) {
+        wsEventLines = wsEventLines.slice(-18);
+      }
+      const feedEl = document.getElementById("e2e-ws-stream");
+      if (feedEl) {
+        feedEl.textContent = wsEventLines.join("\n");
+        feedEl.scrollTop = feedEl.scrollHeight;
+      }
+    }
+
+    function selectE2eScenario(key) {
+      if(globalStageTimer && globalAutoSim) toggleGlobalSimulation();
+      stopPipelineRunnerTimer();
+      E2E_SCENARIOS.approval.forceReject=false; currentE2eScenarioKey = key;
+      awaitingGatekeeperDecision = false;
+      currentStepIdx = 0;
+      wsEventLines = [];
+
+      ["safe", "approval", "blocked"].forEach((k) => {
+        const btn = document.getElementById(`scen-btn-${k}`);
+        if (btn) {
+          const active = k === key;
+          btn.classList.toggle("neu-btn-primary", active);
+          btn.classList.toggle("is-active", active);
+        }
+      });
+
+      const sc = E2E_SCENARIOS[key];
+      const statusPill = document.getElementById("e2e-pipeline-status");
+      if (statusPill && sc) statusPill.textContent = `LISTO · ${sc.label}`;
+
+      pushWsEvent(`[POSTMAN] Escenario seleccionado: ${sc.label} (task_id=${sc.taskId})`);
+      renderJourney();
+    }
+
+    function renderJourney() {
+      const sc = E2E_SCENARIOS[currentE2eScenarioKey] || E2E_SCENARIOS.safe;
+      const steps = buildScenarioSteps(sc);
+      const item = steps[currentStepIdx] || steps[0];
+
+      const hermesBadge = document.getElementById("svg-hermes-badge");
+      const dataBadge = document.getElementById("svg-data-badge");
+      if (hermesBadge) hermesBadge.textContent = item.hermesBadge;
+      if (dataBadge) dataBadge.textContent = item.dataBadge;
+
+      // Mostrar u ocultar barra de aprobación manual cuando está pausado en paso 6
+      const approvalBar = document.getElementById("gatekeeper-approval-bar");
+      if (approvalBar) {
+        const showPause = currentStepIdx === 5 && sc.requiresApprovalPause && awaitingGatekeeperDecision;
+        approvalBar.classList.toggle("hidden", !showPause);
+      }
+
+      // Actualizar tablero mini de Hermes
+      const cols = ["BACKLOG", "INGESTED", "ANALYZED", "VERIFIED", "FINAL"];
+      cols.forEach((col) => {
+        const colEl = document.getElementById(`kcol-${col}`);
+        const slotEl = document.getElementById(`kslot-${col}`);
+        if (colEl) {
+          colEl.classList.toggle("is-active-col", item.kanbanCol === col);
+        }
+        if (slotEl) {
+          if (item.kanbanCol === col) {
+            const stateLabel = col === "FINAL"
+              ? (sc.forceReject ? "REJECTED" : (awaitingGatekeeperDecision && sc.requiresApprovalPause ? "AWAITING_APPROVAL" : "DONE"))
+              : col;
+            slotEl.innerHTML = `<div class="kanban-ticket"><strong>${sc.cardId}</strong><br/>${stateLabel}</div>`;
+          } else {
+            slotEl.innerHTML = `<span class="mono" style="font-size:0.62rem; color:var(--teds-ink-muted);">—</span>`;
+          }
+        }
+      });
+
+      const nodesLayer = document.getElementById("journey-svg-nodes");
+      const xs = [20, 176, 332, 488, 644, 800];
+      if (nodesLayer) {
+        nodesLayer.innerHTML = steps.map((st, idx) => {
+          const x = xs[idx];
+          const isCur = idx === currentStepIdx;
+          const isDone = idx < currentStepIdx;
+          const isBlockedFinal = idx === 5 && sc.forceReject && (isCur || isDone);
+          const isPausedFinal = idx === 5 && sc.requiresApprovalPause && awaitingGatekeeperDecision && isCur;
+
+          let fill = "#EAF0E7";
+          let stroke = "#7D947A";
+          let t1 = "#3F5E38";
+          let t2 = "#162219";
+          let t3 = "#5A7060";
+
+          if (isBlockedFinal || isPausedFinal) {
+            fill = "#9E6B24";
+            stroke = "#7A5016";
+            t1 = "#FFF5E4";
+            t2 = "#FFFFFF";
+            t3 = "#FFE8C2";
+          } else if (isCur) {
+            fill = "#107C63";
+            stroke = "#0B6752";
+            t1 = "#E2F7F0";
+            t2 = "#FFFFFF";
+            t3 = "#CBEFE3";
+          } else if (isDone) {
+            fill = "#3F5E38";
+            stroke = "#3F5E38";
+            t1 = "#E2F7F0";
+            t2 = "#FFFFFF";
+            t3 = "#CBEFE3";
+          }
+
+          const glow = isCur ? 'filter="url(#glowAventurine)"' : "";
+
+          return `
+            <g onclick="selectJourneyStep(${idx})" style="cursor: pointer;" ${glow}>
+              <rect x="${x}" y="68" width="126" height="104" rx="14" fill="${fill}" stroke="${stroke}" stroke-width="2" />
+              <text x="${x + 63}" y="90" text-anchor="middle" font-size="8.6" font-weight="800" fill="${t1}" class="mono">${st.shortCode}</text>
+              <text x="${x + 63}" y="114" text-anchor="middle" font-size="10.2" font-weight="800" fill="${t2}">${st.shortLabel}</text>
+              <rect x="${x + 10}" y="132" width="106" height="24" rx="8" fill="${(isCur || isDone) ? 'rgba(255,255,255,0.16)' : '#D6DFD1'}" />
+              <text x="${x + 63}" y="147" text-anchor="middle" font-size="7.8" font-weight="700" fill="${t3}" class="mono">${st.outSchema.slice(0, 17)}</text>
+            </g>
+          `;
+        }).join("");
+      }
+
+      const buttonsContainer = document.getElementById("journey-step-buttons");
+      if (buttonsContainer) {
+        buttonsContainer.innerHTML = steps.map((st, idx) => {
+          const active = idx === currentStepIdx;
+          return `
+            <button type="button" onclick="selectJourneyStep(${idx})"
+              class="neu-card ${active ? 'is-selected' : ''}"
+              style="width: 100%; padding: 0.58rem 0.8rem; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; cursor: pointer;">
+              <div style="display: flex; align-items: center; gap: 0.6rem; min-width: 0;">
+                <span class="mono" style="width: 24px; height: 24px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.74rem; font-weight: 800; flex-shrink: 0; background: ${active ? '#107C63' : '#CFD8C9'}; color: ${active ? '#FFFFFF' : '#162219'};">${st.step}</span>
+                <div style="min-width: 0;">
+                  <div style="font-size: 0.82rem; font-weight: 800; color: var(--teds-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${st.title}</div>
+                  <div class="mono" style="font-size: 0.67rem; color: var(--teds-ink-muted);">${st.shortCode} · ${st.outSchema}</div>
+                </div>
+              </div>
+              <span class="pill ${active ? 'pill-aventurine' : 'pill-olive'}" style="padding: 0.14rem 0.5rem; font-size: 0.62rem; flex-shrink: 0;">${active ? 'ACTIVO' : 'VER'}</span>
+            </button>
+          `;
+        }).join("");
+      }
+
+      const stepPill = document.getElementById("step-pill");
+      const stepHermesPill = document.getElementById("step-hermes-pill");
+      const stepTitle = document.getElementById("step-title");
+      const stepPlain = document.getElementById("step-plain");
+      const stepTech = document.getElementById("step-tech");
+      const stepInSchema = document.getElementById("step-in-schema");
+      const stepOutSchema = document.getElementById("step-out-schema");
+      const stepJson = document.getElementById("step-json");
+
+      if (stepPill) stepPill.textContent = `PASO ${item.step} DE ${steps.length} · ${item.shortCode}`;
+      if (stepHermesPill) stepHermesPill.textContent = item.hermesBadge;
+      if (stepTitle) stepTitle.textContent = item.title;
+      if (stepPlain) stepPlain.textContent = item.plain;
+      if (stepTech) stepTech.innerHTML = `<span class="tech-badge">Tecnicismo</span>${item.tech}`;
+      if (stepInSchema) stepInSchema.textContent = item.inSchema;
+      if (stepOutSchema) stepOutSchema.textContent = item.outSchema;
+      if (stepJson) stepJson.textContent = JSON.stringify(item.payload, null, 2);
+
+      const feedEl = document.getElementById("e2e-ws-stream");
+      if (feedEl && wsEventLines.length === 0) {
+        pushWsEvent(item.wsMsg);
+      }
+    }
+
+    function selectJourneyStep(idx) {
+      E2E_SCENARIOS.approval.forceReject=false;
+      awaitingGatekeeperDecision=false;
+      stopPipelineRunnerTimer();
+      currentStepIdx = idx;
+      const sc = E2E_SCENARIOS[currentE2eScenarioKey] || E2E_SCENARIOS.safe;
+      const steps = buildScenarioSteps(sc);
+      if (idx === 5 && sc.requiresApprovalPause) {
+        awaitingGatekeeperDecision = true;
+      }
+      focusStage(3);
+      renderJourney();
+      pushWsEvent(buildScenarioSteps(sc)[idx].wsMsg);
+    }
+
+    function nextJourneyStep() {
+      E2E_SCENARIOS.approval.forceReject=false;
+      awaitingGatekeeperDecision=false;
+      stopPipelineRunnerTimer();
+      const sc = E2E_SCENARIOS[currentE2eScenarioKey] || E2E_SCENARIOS.safe;
+      const steps = buildScenarioSteps(sc);
+      currentStepIdx = Math.min(steps.length - 1, currentStepIdx + 1);
+      if (currentStepIdx === 5 && sc.requiresApprovalPause) {
+        awaitingGatekeeperDecision = true;
+      }
+      focusStage(3);
+      renderJourney();
+      pushWsEvent(buildScenarioSteps(sc)[currentStepIdx].wsMsg);
+    }
+
+    function resetJourneyStep() {
+      E2E_SCENARIOS.approval.forceReject=false;
+      awaitingGatekeeperDecision=false;
+      stopPipelineRunnerTimer();
+      currentStepIdx = 0;
+      awaitingGatekeeperDecision = false;
+      const sc = E2E_SCENARIOS[currentE2eScenarioKey] || E2E_SCENARIOS.safe;
+      const steps = buildScenarioSteps(sc);
+      renderJourney();
+      pushWsEvent(`[RESET] Flujo reiniciado al paso 1 (${sc.taskId})`);
+      pushWsEvent(steps[0].wsMsg);
+    }
+
+    function stopPipelineRunnerTimer() {
+      if (pipelineRunnerTimer) {
+        clearInterval(pipelineRunnerTimer);
+        pipelineRunnerTimer = null;
+      }
+    }
+
+    function runFullEndToEndPipeline() {
+      if(globalAutoSim) toggleGlobalSimulation();
+      E2E_SCENARIOS.approval.forceReject=false;
+      awaitingGatekeeperDecision=false;
+      stopPipelineRunnerTimer();
+      focusStage(3);
+      const sc = E2E_SCENARIOS[currentE2eScenarioKey] || E2E_SCENARIOS.safe;
+      const steps = buildScenarioSteps(sc);
+      awaitingGatekeeperDecision = false;
+      currentStepIdx = 0;
+      renderJourney();
+      pushWsEvent(`[RUN] Iniciando simulación end-to-end de 5 agentes para ${sc.taskId}...`);
+      pushWsEvent(steps[0].wsMsg);
+
+      const statusPill = document.getElementById("e2e-pipeline-status");
+      if (statusPill) statusPill.textContent = "CORRIENDO · 5 AGENTES";
+
+      pipelineRunnerTimer = setInterval(() => {
+        if (currentStepIdx < steps.length - 1) {
+          currentStepIdx += 1;
+          if (currentStepIdx === 5 && sc.requiresApprovalPause) {
+            awaitingGatekeeperDecision = true;
+            stopPipelineRunnerTimer();
+            if (statusPill) statusPill.textContent = "PAUSADO · AWAITING_APPROVAL";
+          } else if (currentStepIdx === 5) {
+            if (statusPill) {
+              statusPill.textContent = sc.forceReject ? "COMPLETADO · REJECTED" : "COMPLETADO · DONE";
+            }
+            stopPipelineRunnerTimer();
+          }
+          renderJourney();
+          pushWsEvent(buildScenarioSteps(sc)[currentStepIdx].wsMsg);
+        } else {
+          stopPipelineRunnerTimer();
+        }
+      }, 950);
+    }
+
+    function resolveGatekeeperPause(approved) {
+      if(!awaitingGatekeeperDecision) return;
+      const sc = E2E_SCENARIOS[currentE2eScenarioKey] || E2E_SCENARIOS.approval;
+      awaitingGatekeeperDecision = false;
+      sc.forceReject = !approved;
+      const statusPill = document.getElementById("e2e-pipeline-status");
+      if (statusPill) {
+        statusPill.textContent = approved ? "APROBADO · DONE" : "RECHAZADO · GATEKEEPER";
+      }
+      pushWsEvent(
+        approved
+          ? `[POST /gatekeeper/${sc.taskId}/decision] approved=true -> Ejecuta script y mueve ${sc.cardId} a DONE`
+          : `[POST /gatekeeper/${sc.taskId}/decision] approved=false -> Bloquea acción y mueve ${sc.cardId} a REJECTED`
+      );
+      renderJourney();
+    }
+
+    /* =====================================================================
+       PESTAÑA 2 · CALCULADORA DE COSTOS Y REQUERIMIENTOS (NIVELES 1, 2 Y 3)
+       ===================================================================== */
+    function selectEngineeringLevel(lvl) {
+      selectedEngLevel = lvl;
+      [1, 2, 3, "all"].forEach((n) => {
+        const btn = document.getElementById(`lvl-btn-${n}`);
+        const active = n === lvl;
+        if (btn) {
+          btn.classList.toggle("neu-btn-primary", active);
+          btn.classList.toggle("is-active", active);
+        }
+      });
+
+      [1, 2, 3].forEach((n) => {
+        const card = document.getElementById(`lvl-card-${n}`);
+        if (card) {
+          if (lvl === "all") {
+            card.classList.remove("hidden");
+            card.classList.remove("is-selected");
+          } else {
+            card.classList.toggle("hidden", n !== lvl);
+            card.classList.toggle("is-selected", n === lvl);
+          }
+        }
+      });
+
+      const tasksSlider = document.getElementById("calc-tasks-slider");
+      const localSlider = document.getElementById("calc-local-slider");
+      const modelTier = document.getElementById("calc-model-tier");
+      const concMode = document.getElementById("calc-concurrency-mode");
+
+      if (lvl === 1) {
+        if (tasksSlider) tasksSlider.value = "600";
+        if (localSlider) localSlider.value = "85";
+        if (modelTier) modelTier.value = "ollama_3b";
+        if (concMode) concMode.value = "python_asyncio";
+      } else if (lvl === 2) {
+        if (tasksSlider) tasksSlider.value = "6000";
+        if (localSlider) localSlider.value = "70";
+        if (modelTier) modelTier.value = "hybrid_vps";
+        if (concMode) concMode.value = "hybrid_cpp_py";
+      } else if (lvl === 3) {
+        if (tasksSlider) tasksSlider.value = "35000";
+        if (localSlider) localSlider.value = "50";
+        if (modelTier) modelTier.value = "enterprise_gpu";
+        if (concMode) concMode.value = "distributed_workers";
+      }
+
+      recalculateCostsAndResources();
+    }
+
+    function recalculateCostsAndResources() {
+      const tasksSlider = document.getElementById("calc-tasks-slider");
+      const localSlider = document.getElementById("calc-local-slider");
+      const modelTier = document.getElementById("calc-model-tier");
+      const concMode = document.getElementById("calc-concurrency-mode");
+
+      const tasks = tasksSlider ? Number(tasksSlider.value) : 600;
+      const localPct = localSlider ? Number(localSlider.value) : 85;
+      const cloudPct = 100 - localPct;
+      const tier = modelTier ? modelTier.value : "ollama_3b";
+      const conc = concMode ? concMode.value : "python_asyncio";
+
+      const tasksLabel = document.getElementById("calc-tasks-label");
+      const localLabel = document.getElementById("calc-local-label");
+      if (tasksLabel) tasksLabel.textContent = `${tasks.toLocaleString("es-MX")} tareas/mes`;
+      if (localLabel) localLabel.textContent = `${localPct}% Local/Script · ${cloudPct}% Nube`;
+
+      let baseMin = 0;
+      let baseMax = 5;
+      let hwText = "8–16 GB RAM · 1 Nodo Local";
+
+      if (tier === "ollama_3b") {
+        baseMin = cloudPct === 0 ? 0 : Math.max(0, Math.round((tasks * (cloudPct / 100)) * 0.002));
+        baseMax = Math.max(5, Math.round(baseMin + 5 + tasks * 0.0004));
+        hwText = "8–16 GB RAM · Ollama (3B–7B GGUF)";
+      } else if (tier === "hybrid_vps") {
+        baseMin = Math.round(15 + (tasks / 1000) * 1.4 + (cloudPct / 100) * 10);
+        baseMax = Math.round(baseMin + 18 + (tasks / 1000) * 1.8);
+        hwText = "VPS Docker (8–16 GB RAM) + Híbrido";
+      } else {
+        baseMin = Math.round(500 + (tasks / 1000) * 28 + (cloudPct / 100) * 450);
+        baseMax = Math.round(baseMin * 1.65);
+        hwText = "Multi-Nodo / GPUs + Alta Concurrencia";
+      }
+
+      const costOut = document.getElementById("calc-cost-output");
+      const hwOut = document.getElementById("calc-hw-output");
+      const plainSum = document.getElementById("calc-plain-summary");
+      const techSum = document.getElementById("calc-tech-summary");
+
+      if (costOut) {
+        costOut.textContent = baseMin === 0 && baseMax <= 5
+          ? `~$0 – $${baseMax} USD / mes`
+          : `~$${baseMin.toLocaleString("es-MX")} – $${baseMax.toLocaleString("es-MX")} USD / mes`;
+      }
+      if (hwOut) {
+        hwOut.textContent = hwText;
+      }
+
+      if (plainSum) {
+        plainSum.textContent = `Para ${tasks.toLocaleString("es-MX")} tareas al mes con ${localPct}% en local/scripts fijos, el gasto estimado ronda $${baseMin.toLocaleString("es-MX")}–$${baseMax.toLocaleString("es-MX")} USD/mes.`;
+      }
+      if (techSum) {
+        techSum.innerHTML = `<span class="tech-badge">Tecnicismo</span>Perfil <span class="mono">${tier}</span> + motor <span class="mono">${conc}</span> + payloads mínimos <span class="mono">Pydantic</span> y semáforos <span class="mono">asyncio</span>.`;
+      }
+
+      document.getElementById('annual').textContent='Proyección anual: '+(12*baseMin)+'–'+(12*baseMax)+' USD · '+Math.round(tasks*cloudPct/100)+' tareas externas al mes (aprox.). El motor es descriptivo y no cambia la tarifa.';
+      const extra1 = Math.min(85, Math.round(tasks / 800));
+      const extra2 = Math.min(75, Math.round(tasks / 500));
+      const extra3 = Math.min(45, Math.round(tasks / 1200));
+
+      const b1 = document.getElementById("svg-lvl1-dyn");
+      const b2 = document.getElementById("svg-lvl2-dyn");
+      const b3 = document.getElementById("svg-lvl3-dyn");
+      if (b1) b1.setAttribute("width", String(12 + extra1));
+      if (b2) b2.setAttribute("width", String(16 + extra2));
+      if (b3) b3.setAttribute("width", String(14 + extra3));
+    }
+
+    function copyCurrentPayload() {
+      const el = document.getElementById("step-json");
+      const lbl = document.getElementById("copy-payload-label");
+      const text = el ? el.textContent : "";
+      const markCopied = () => {
+        if (lbl) {
+          lbl.textContent = "Copiado";
+          setTimeout(() => { lbl.textContent = "Copiar JSON"; }, 1400);
+        }
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(markCopied).catch(() => {
+          copyWithExecCommand(text);
+          markCopied();
+        });
+      } else {
+        copyWithExecCommand(text);
+        markCopied();
+      }
+    }
+
+    function copyWithExecCommand(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (_err) {}
+      document.body.removeChild(ta);
+    }
+
+    /* =====================================================================
+       PESTAÑA 3 · ÁRBOL MONTECARLO INTERACTIVO
+       ===================================================================== */
+    const MC_PATHS_DATA = {
+      local: {
+        title: "Rama 1 · Modelo Local + Tu Compu",
+        cost: "~$0 – $5 / mes",
+        plain: "Empiezas casi en $0 usando tu computadora y un modelo compacto; ideal para validar con Manny sin gastar en servidores ni tokens.",
+        tech: "Ollama local (qwen2.5:3b GGUF, temperature=0.0) + FastAPI/asyncio + scripts/*.py. Probabilidad base de éxito: 82%.",
+        pOk: 0.82,
+        pAdj: 0.13,
+        pCost: 0.05
+      },
+      vps: {
+        title: "Rama 2 · Servidor 24/7 + Híbrido",
+        cost: "~$15 – $45 / mes",
+        plain: "Mantiene el sistema encendido todo el día en la nube con gasto controlado, combinando reglas fijas y apoyo selectivo.",
+        tech: "VPS + Docker Compose vía SSH + Hermes Kanban + MCP + API selectiva. Probabilidad base de éxito: 91%.",
+        pOk: 0.91,
+        pAdj: 0.06,
+        pCost: 0.03
+      },
+      cloud: {
+        title: "Rama 3 · Nube Grande / APIs",
+        cost: "~$500 – $3,000+ / mes",
+        plain: "Da mucha potencia y velocidad para cargas pesadas, pero el gasto sube rápido si corre sin límites estrictos.",
+        tech: "Cómputo intensivo / GPUs / alta concurrencia continua. Probabilidad base de éxito: 95%, mayor sensibilidad a OPEX.",
+        pOk: 0.95,
+        pAdj: 0.03,
+        pCost: 0.02
+      }
+    };
+
+    function selectMcPath(key) {
+      currentMcKey = key;
+      const data = MC_PATHS_DATA[key];
+      if (!data) return;
+
+      const keys = ["local", "vps", "cloud"];
+      keys.forEach((k) => {
+        const btn = document.getElementById(`mc-btn-${k}`);
+        const line = document.getElementById(`svg-mc-line-${k}`);
+        const box = document.getElementById(`svg-mc-box-${k}`);
+        const selected = k === key;
+
+        if (btn) {
+          btn.classList.toggle("neu-btn-primary", selected);
+          btn.classList.toggle("is-active", selected);
+        }
+        if (line) {
+          line.setAttribute("stroke", selected ? "#107C63" : "#7E947A");
+          line.setAttribute("stroke-width", selected ? "3.5" : "2");
+          line.setAttribute("stroke-dasharray", selected ? "" : "4 3");
+        }
+        if (box) {
+          box.setAttribute("fill", selected ? "#107C63" : "#E8EFE4");
+          const texts = box.parentNode.querySelectorAll("text");
+          if (texts[0]) texts[0].setAttribute("fill", selected ? "#FFFFFF" : "#162219");
+          if (texts[1]) texts[1].setAttribute("fill", selected ? "#DCF5ED" : "#394D3F");
+        }
+      });
+
+      const titleEl = document.getElementById("mc-detail-title");
+      const costEl = document.getElementById("mc-detail-cost");
+      const plainEl = document.getElementById("mc-detail-plain");
+      const techEl = document.getElementById("mc-detail-tech");
+
+      if (titleEl) titleEl.textContent = data.title;
+      if (costEl) costEl.textContent = data.cost;
+      if (plainEl) plainEl.textContent = data.plain;
+      if (techEl) techEl.innerHTML = `<span class="tech-badge">Tecnicismo</span>${data.tech}`;
+
+      runMonteCarloSimulation(500);
+    }
+
+    function renderMcBars(pOk, pAdj, pCost, counterLabel) {
+      const totalWidth = 420;
+      const wOk=pOk*totalWidth, wAdj=pAdj*totalWidth, wCost=pCost*totalWidth;
+      const segOk = document.getElementById("mc-seg-ok");
+      const segAdj = document.getElementById("mc-seg-adj");
+      const segCost = document.getElementById("mc-seg-cost");
+      const counterEl = document.getElementById("mc-sim-counter");
+      const pctsEl = document.getElementById("mc-sim-pcts");
+
+      if (segOk) {
+        segOk.setAttribute("x", "0");
+        segOk.setAttribute("width", String(wOk));
+      }
+      if (segAdj) {
+        segAdj.setAttribute("x", String(wOk));
+        segAdj.setAttribute("width", String(wAdj));
+      }
+      if (segCost) {
+        segCost.setAttribute("x", String(wOk + wAdj));
+        segCost.setAttribute("width", String(wCost));
+      }
+
+      if(counterEl) counterEl.textContent=counterLabel;
+      if(pctsEl) pctsEl.textContent=[pOk,pAdj,pCost].map((p,i)=>(100*p).toFixed(2)+'% '+['Éxito','Ajuste','Exceso'][i]).join(' · ');
+    }
+
+    function runMonteCarloSimulation(trials=500){
+      lastRun=sample(currentMcKey,trials,seedValue());
+      const {seed,success,adjust,extra}=lastRun;
+      renderMcBars(success/trials,adjust/trials,extra/trials,
+        trials+' corridas · semilla '+seed+' · '+success+' éxitos / '+adjust+' ajustes / '+extra+' excesos');
+    }
+
+    function focusStage(stageNum) {
+      globalStageIdx = stageNum - 1;
+      [1, 2, 3].forEach((n) => {
+        document.getElementById(`flow-card-${n}`).classList.toggle("is-focus", n === stageNum);
+      });
+      const labels = [
+        "ESCENA 1 DE 3 · DECISIÓN",
+        "ESCENA 2 DE 3 · FILÓSOFOS",
+        "ESCENA 3 DE 3 · 5 AGENTES"
+      ];
+      document.getElementById("auto-cycle-pill").textContent = labels[globalStageIdx];
+    }
+
+    function startGlobalSimulationTimer() {
+      stopGlobalSimulationTimer();
+      globalStageTimer = setInterval(() => {
+        if (globalAutoSim && !pipelineRunnerTimer && !awaitingGatekeeperDecision && !document.getElementById("panel-1").classList.contains("hidden")) {
+          globalStageIdx = (globalStageIdx + 1) % 3;
+          focusStage(globalStageIdx + 1);
+          if (globalStageIdx === 0) {
+            chooseMannyMode(mannyMode === "local" ? "cloud_24_7" : "local");
+          } else if (globalStageIdx === 2) {
+            if (!pipelineRunnerTimer && !awaitingGatekeeperDecision && currentStepIdx < 5) nextJourneyStep();
+            renderJourney();
+          }
+        }
+      }, 3600);
+    }
+
+    function stopGlobalSimulationTimer() {
+      if (globalStageTimer) {
+        clearInterval(globalStageTimer);
+        globalStageTimer = null;
+      }
+    }
+
+    function toggleGlobalSimulation() {
+      globalAutoSim = !globalAutoSim;
+      const icon = document.getElementById("icon-auto-global");
+      const label = document.getElementById("label-auto-global");
+      if (globalAutoSim) {
+        icon.textContent = "❚❚";
+        label.textContent = "Simulación Automática: ON";
+        startGlobalSimulationTimer();
+      } else {
+        icon.textContent = "▶";
+        label.textContent = "Simulación Automática: PAUSA";
+        stopGlobalSimulationTimer();
+      }
+    }
+
+    function stepGlobalScene() {
+      globalStageIdx = (globalStageIdx + 1) % 3;
+      focusStage(globalStageIdx + 1);
+      const sectionIds = ["stage-section-1", "philosophers-scene-card", "stage-section-3"];
+      document.getElementById(sectionIds[globalStageIdx]).scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function restartGlobalSimulation() {
+      stopPipelineRunnerTimer();
+      E2E_SCENARIOS.approval.forceReject=false;
+      awaitingGatekeeperDecision=false;
+      deadlockSimulated = false;
+      const dlBtn = document.getElementById("btn-deadlock-toggle");
+      dlBtn.classList.add("neu-btn-primary");
+      dlBtn.innerHTML = "🛡️ Modo: Semáforo (Sin Deadlock)";
+      chooseMannyMode("local");
+      activePhilosopherIdx = 0;
+      currentStepIdx = 0;
+      focusStage(1);
+      renderPhilosophersScene();
+      renderJourney();
+    }
+
+    /* Resplandor ambiental etéreo al mover el cursor */
+    document.addEventListener("pointermove", (e) => {
+      document.body.style.setProperty("--glow-x", `${e.clientX}px`);
+      document.body.style.setProperty("--glow-y", `${e.clientY}px`);
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      chooseMannyMode("local");
+      selectE2eScenario("safe");
+      renderPhilosophersScene();
+      startPhilosopherTimer();
+      startGlobalSimulationTimer();
+      selectEngineeringLevel(1);
+      selectMcPath("local");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+# Solo biblioteca estandar de Python 3.11+. Sin paquetes pip.

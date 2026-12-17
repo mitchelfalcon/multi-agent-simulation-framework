@@ -1,0 +1,40 @@
+{
+  "modo": "demo",
+  "utc": "2026-12-17T05:33:32.064769+00:00",
+  "python": "3.12.16",
+  "paquetes": {
+    "transformers": "ausente",
+    "torch": "ausente",
+    "peft": "ausente",
+    "llama-cpp-python": "ausente"
+  },
+  "casos": [
+    {
+      "entrada": "texto libre",
+      "esperado": "JSON_INVALIDO",
+      "obtenido": "JSON_INVALIDO",
+      "estado": "OK"
+    },
+    {
+      "entrada": "{\"action\":\"otra\"}",
+      "esperado": "ESQUEMA_INVALIDO",
+      "obtenido": "ESQUEMA_INVALIDO",
+      "estado": "OK"
+    },
+    {
+      "entrada": "{\"action\":\"research_summary\"}",
+      "esperado": "ACCION_INCORRECTA",
+      "obtenido": "ACCION_INCORRECTA",
+      "estado": "OK"
+    },
+    {
+      "entrada": "{\"action\":\"prepare_prototype\"}",
+      "esperado": "OK",
+      "obtenido": "OK",
+      "estado": "OK"
+    }
+  ],
+  "total": 4,
+  "correctos": 4,
+  "salida": 0
+}

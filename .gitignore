@@ -9,3 +9,5 @@ montecarlo
 .vscode/
 .DS_Store
 resultado.json
+
+/evidencias_ollama/

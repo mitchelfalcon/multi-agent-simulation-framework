@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ejército de Agentes · Presentación Visual para Manny Mac</title>
+  <title>ALRO · Simulador de agentes | Manny Mac</title>
   <style>
     /* =====================================================================
        TEDS V2.0 DESIGN TOKENS + NEUROMORPHISM & ETHEREAL MILITARY PALETTE
@@ -13,13 +13,13 @@
       --teds-bg: #DCE3D7;
       --teds-surface: #E3EAE0;
       --teds-surface-elevated: #EAF0E7;
-      --teds-surface-recessed: #CFD8C9;
-      --teds-ink: #162219;
-      --teds-ink-secondary: #394D3F;
-      --teds-ink-muted: #5A7060;
-      --teds-accent: #107C63;
-      --teds-accent-olive: #3F5E38;
-      --teds-accent-sage: #6B8A63;
+      --teds-surface-recessed: #d3e4f8;
+      --teds-ink: #132e51;
+      --teds-ink-secondary: #344e70;
+      --teds-ink-muted: #536987;
+      --teds-accent: #007fc2;
+      --teds-accent-olive: #244f95;
+      --teds-accent-sage: #5084bc;
       --teds-accent-amber: #9E6B24;
       --teds-border: rgba(54, 77, 56, 0.16);
       --teds-radius: 20px;
@@ -29,20 +29,20 @@
 
       /* Neuromorphic + Ethereal Shadows */
       --neu-light: rgba(255, 255, 255, 0.78);
-      --neu-dark: rgba(58, 78, 61, 0.24);
+      --neu-dark: rgba(65, 104, 162, 0.24);
       --neu-raised:
         8px 8px 18px var(--neu-dark),
         -8px -8px 18px var(--neu-light),
-        0 0 24px rgba(16, 124, 99, 0.08);
+        0 0 24px rgba(14, 142, 211, 0.08);
       --neu-raised-sm:
         5px 5px 12px var(--neu-dark),
         -5px -5px 12px var(--neu-light);
       --neu-inset:
-        inset 5px 5px 11px rgba(58, 78, 61, 0.22),
+        inset 5px 5px 11px rgba(65, 104, 162, 0.22),
         inset -5px -5px 11px rgba(255, 255, 255, 0.72);
       --ethereal-glow:
-        0 0 0 1.5px rgba(16, 124, 99, 0.42),
-        0 0 26px rgba(16, 124, 99, 0.24),
+        0 0 0 1.5px rgba(14, 142, 211, 0.42),
+        0 0 26px rgba(14, 142, 211, 0.24),
         6px 6px 16px var(--neu-dark),
         -6px -6px 16px var(--neu-light);
     }
@@ -54,7 +54,7 @@
     }
 
     html {
-      scroll-behavior: smooth;
+      scroll-padding-top:82px; scroll-behavior: smooth;
     }
 
     body {
@@ -63,7 +63,7 @@
       font-family: var(--teds-font-sans);
       color: var(--teds-ink);
       background:
-        radial-gradient(circle at 12% 8%, rgba(16, 124, 99, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 12% 8%, rgba(14, 142, 211, 0.16) 0%, transparent 42%),
         radial-gradient(circle at 88% 14%, rgba(63, 94, 56, 0.18) 0%, transparent 45%),
         radial-gradient(circle at 50% 95%, rgba(138, 177, 148, 0.25) 0%, transparent 50%),
         var(--teds-bg);
@@ -78,7 +78,7 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      background: radial-gradient(600px circle at var(--glow-x, 30%) var(--glow-y, 20%), rgba(16, 124, 99, 0.09), transparent 65%);
+      background: radial-gradient(600px circle at var(--glow-x, 30%) var(--glow-y, 20%), rgba(14, 142, 211, 0.09), transparent 65%);
       z-index: 0;
       transition: background 0.25s ease;
     }
@@ -119,7 +119,7 @@
 
     .neu-card.is-selected {
       box-shadow: var(--ethereal-glow);
-      border-color: rgba(16, 124, 99, 0.55);
+      border-color: rgba(14, 142, 211, 0.55);
     }
 
     .neu-well {
@@ -165,7 +165,7 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--teds-accent);
-      background: rgba(16, 124, 99, 0.12);
+      background: rgba(14, 142, 211, 0.12);
       padding: 0.08rem 0.38rem;
       border-radius: 6px;
       margin-right: 0.35rem;
@@ -195,7 +195,7 @@
 
     .pill-aventurine {
       background: #CFEBE3;
-      color: #0B6752;
+      color: #065d99;
     }
 
     .pill-amber {
@@ -225,7 +225,7 @@
 
     .neu-btn:hover {
       transform: translateY(-1px);
-      border-color: rgba(16, 124, 99, 0.4);
+      border-color: rgba(14, 142, 211, 0.4);
     }
 
     .neu-btn:active,
@@ -239,9 +239,9 @@
       color: #F4FBF8;
       border-color: rgba(11, 103, 82, 0.55);
       box-shadow:
-        5px 5px 12px rgba(16, 124, 99, 0.28),
+        5px 5px 12px rgba(14, 142, 211, 0.28),
         -4px -4px 10px rgba(255, 255, 255, 0.65),
-        0 0 18px rgba(16, 124, 99, 0.25);
+        0 0 18px rgba(14, 142, 211, 0.25);
     }
 
     .neu-btn-primary:active {
@@ -288,7 +288,7 @@
       background: linear-gradient(145deg, #F0F6EE, #DCE6D9);
       color: var(--teds-ink);
       box-shadow: var(--ethereal-glow);
-      border-color: rgba(16, 124, 99, 0.38);
+      border-color: rgba(14, 142, 211, 0.38);
     }
 
     .tab-title {
@@ -344,7 +344,7 @@
       height: 9px;
       border-radius: 50%;
       background: var(--teds-accent);
-      box-shadow: 0 0 10px rgba(16, 124, 99, 0.8);
+      box-shadow: 0 0 10px rgba(14, 142, 211, 0.8);
       animation: pulseEther 2.4s ease-in-out infinite;
       flex-shrink: 0;
     }
@@ -459,7 +459,7 @@
 
     .flow-stage-card.is-focus {
       box-shadow: var(--ethereal-glow);
-      border-color: rgba(16, 124, 99, 0.58);
+      border-color: rgba(14, 142, 211, 0.58);
       background: linear-gradient(145deg, #F2F8F0, #DCE8DA);
     }
 
@@ -473,7 +473,7 @@
       border-radius: 12px;
       background: #142018;
       color: #D8F3E8;
-      border: 1px solid rgba(16, 124, 99, 0.35);
+      border: 1px solid rgba(14, 142, 211, 0.35);
       font-family: var(--teds-font-mono);
       font-size: 0.73rem;
       line-height: 1.45;
@@ -591,7 +591,7 @@
 
     .kanban-col.is-active-col {
       background: rgba(207, 235, 227, 0.92);
-      border-color: rgba(16, 124, 99, 0.55);
+      border-color: rgba(14, 142, 211, 0.55);
       box-shadow: var(--ethereal-glow);
     }
 
@@ -620,7 +620,7 @@
       border-radius: 12px;
       background: #121C15;
       color: #CBEFE3;
-      border: 1px solid rgba(16, 124, 99, 0.32);
+      border: 1px solid rgba(14, 142, 211, 0.32);
       font-family: var(--teds-font-mono);
       font-size: 0.7rem;
       line-height: 1.45;
@@ -629,67 +629,87 @@
       white-space: pre-wrap;
       word-break: break-word;
     }
-  </style>
-</head>
+  /* ALRO SUPREME v4.0 · mitchelfalcon/alrofront @ e2f122e393fb43242819cd0e5d8a8f5ff93c4824 · GLOBAL_G */
+.alCard,.neu-surface{background:rgba(240, 246, 255, 0.48);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255, 255, 255, 0.7);box-shadow:10px 10px 24px rgba(150, 175, 205, 0.28), -10px -10px 24px rgba(255, 255, 255, 0.95), inset 2px 2px 5px rgba(255, 255, 255, 0.75), inset -2px -2px 5px rgba(150, 175, 205, 0.12);}
+.alDeep{background:rgba(238, 245, 255, 0.55);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border:1px solid rgba(255, 255, 255, 0.75);box-shadow:14px 14px 32px rgba(150, 175, 205, 0.32), -14px -14px 32px rgba(255, 255, 255, 0.95), inset 3px 3px 6px rgba(255, 255, 255, 0.8), inset -3px -3px 6px rgba(150, 175, 205, 0.15);}
+.alInset,.neu-well{background:rgba(225, 236, 248, 0.45);border:1px solid rgba(255, 255, 255, 0.45);box-shadow:inset 4px 4px 10px rgba(150, 175, 205, 0.35), inset -4px -4px 10px rgba(255, 255, 255, 0.9);}
+
+:root{--teds-bg:#eef4fb;--teds-surface:#edf4fc;--teds-surface-elevated:#f8fbff;--teds-surface-recessed:#e1ebf8;--teds-ink:#10294b;--teds-ink-secondary:#334e70;--teds-ink-muted:#526a88;--teds-accent:#026cac;--teds-accent-olive:#1258af;--teds-accent-sage:#3081c8;--teds-border:#d6e3f2;--neu-dark:#9cb1d044;--teds-font-sans:"Segoe UI",Inter,Arial,sans-serif;--neu-inset:inset 3px 3px 9px #b8cce477,inset -3px -3px 8px white;--ethereal-glow:0 0 0 1px #65b8ed,0 5px 15px #2585ba22}
+body{font-size:14px;background:radial-gradient(#abc6df45 1px,transparent 1.5px) 0 0/32px 32px,radial-gradient(ellipse at top right,#d1ecff88,transparent 61%),#eef4fa;background-attachment:fixed}
+body:before{display:none}
+button,select,input{font:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #1182be;outline-offset:3px}
+.app-shell{max-width:1510px;padding:96px 3.5% 60px calc(3.5% + 76px)}
+.alHud,.alSide{position:fixed;display:flex;align-items:center;background:rgba(244,248,253,.8);backdrop-filter:blur(20px);z-index:40;box-shadow:0 6px 24px #96afcd2e}
+.alHud{top:0;left:0;right:0;height:68px;padding:0 3% 0 20px;gap:14px;border-bottom:1px solid white}
+.alHud strong{font-size:18px;letter-spacing:-.6px}.alHud small{color:#476485}
+.orb{width:37px;height:37px;flex:none;border-radius:50%;background:radial-gradient(circle at 34% 22%,white,#70eaff 15%,#049adf 38%,#163fb4 70%,#9ccafb);box-shadow:0 4px 13px #157cce55,inset -2px -2px 4px #fff8;position:relative}
+.orb:after{content:"";position:absolute;inset:8px -4px;border-radius:50%;border:1.5px solid #e6fdff;transform:rotate(-34deg)}
+.alSide{top:68px;bottom:0;left:0;width:78px;flex-direction:column;gap:12px;padding:24px 0;background:#ffffff77;border-right:1px solid #fff}
+.alSide button{color:#446486;border:1px solid transparent;border-radius:16px;background:none;display:grid;justify-items:center;gap:5px;font-size:10px;padding:10px 2px;width:67px;font-weight:600;transition:.22s}
+.alSide svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.alSide button.active,.alSide button:hover{background:linear-gradient(135deg,#f0f4f8,#fff);color:#006cae;box-shadow:3px 4px 9px #9bb0cd55,-3px -3px 9px white;border-color:white;transform:scale(1.04)}
+.alTitle,.alBetween{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.alTitle{margin-bottom:22px}
+.alTitle h1{font-size:clamp(26px,3vw,38px);letter-spacing:-.045em;line-height:1.15;margin:4px 0 6px;font-weight:700}
+.alKicker{font-size:10.5px;text-transform:uppercase;font-weight:700;letter-spacing:.16em;color:#126eb0}
+.alSub{font-size:13px;color:#506989;line-height:1.5}
+.alTag{margin-left:auto;font-size:12px;color:#126093;border-radius:22px;background:#d8ecfc;padding:6px 12px;font-weight:600}
+.alBtn,.neu-btn.neu-btn-primary{border:1px solid #ffffff44;background:linear-gradient(115deg,#027cbf,#255ad3);box-shadow:0 6px 15px #027cbf33;color:white;font-weight:600;border-radius:13px;padding:10px 16px;transition:.2s}
+.alBtn:hover{transform:translateY(-2px)}
+.alCards,.alRow{display:grid;gap:22px;margin:0 0 22px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.alRow{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.alCard,.alDeep{min-width:0;border-radius:23px;padding:21px;transition:transform .25s}
+.alCards button{text-align:left;color:inherit;position:relative}
+.alCards button:hover{transform:translateY(-3px)}
+.alCards button[aria-pressed=true]{border-color:#54bdfa;outline:2px solid #a2deff55;background:linear-gradient(120deg,#ffffffcc,#c9ebff99)}
+.alNum{font-size:clamp(23px,2.4vw,34px);letter-spacing:-.05em;font-weight:700;line-height:1.5;font-variant-numeric:tabular-nums}
+.alSub b{color:#135693}.alCard b,.alDeep b{font-weight:650}
+.alCard h2,.alDeep h2{margin:0 0 4px;font-size:18px;letter-spacing:-.035em}
+.alKey{display:inline-block;border-radius:50%;height:9px;width:9px;margin-right:7px}
+.alInset{border-radius:12px;padding:8px 12px;color:#114e81;font-weight:600;font-size:13px;max-width:100%}
+.alRing{width:176px;max-width:90%;margin:10px auto;display:block}
+.alChart{display:block;width:100%;margin:8px 0;overflow:visible}
+.alLine{position:relative;display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:8px;padding:7px 0;border-top:1px solid #c2d4e680}
+.alScale{display:grid;grid-template-columns:78px 1fr 92px;align-items:center;gap:8px;margin:20px 0;font-size:13px}
+.alTrack{height:12px;background:#cfdeef;border-radius:6px;position:relative;box-shadow:var(--neu-inset)}
+.alTrack i{display:block;position:absolute;height:100%;border-radius:6px;background:linear-gradient(90deg,#049eda,#455ce5);transform-origin:left;animation:stretch .65s ease both}
+.alCard pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto}
+.alSpark{width:28%;max-width:84px;overflow:visible}
+.alView{animation:rise .42s cubic-bezier(.2,.75,.35,1.12) both}
+#panel-0 .alRow>*,.alCards button{animation:rise .52s cubic-bezier(.2,.75,.35,1.12) backwards;animation-delay:var(--lag,.05s)}
+#panel-0 .alRow>*:nth-child(2){--lag:.21s}
+.alDraw{stroke-dasharray:1;animation:draw 1s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(15px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes stretch{from{transform:scaleX(0)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(max-width:1000px){.alRow{grid-template-columns:1fr}.alSpark{display:none}.alCard,.alDeep{padding:16px}.alCards{gap:12px}}
+@media(max-width:740px){.app-shell{padding:82px 14px 108px}.alHud{padding:0 12px;gap:8px;height:60px}.alHud small,.alHud .alBtn{display:none}.alHud strong{font-size:16px}.alSide{top:auto;bottom:0;width:100%;height:auto;flex-direction:row;padding:6px 4px calc(6px + env(safe-area-inset-bottom));gap:2px;justify-content:space-around;background:#f4faffee}.alSide button{width:18%;font-size:10px}.alCards{gap:7px}.alCards button{padding:12px 5px;border-radius:14px;text-align:center}.alCards .alBetween{justify-content:center}.alCards b,.alCards .alSub{font-size:11px}.alCards .alNum{font-size:clamp(14px,4vw,22px)}.alCards .alKey{display:none}.alTitle{margin-bottom:14px}.alScale{grid-template-columns:52px 1fr 75px;font-size:11px}.alCard h2,.alDeep h2{font-size:16px}.alLine{font-size:12px}.alCards .alSub span{display:none}.alCard input{max-width:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<link rel="icon" href="data:,"></head>
 <body>
   <div class="app-shell">
-    <!-- ENCABEZADO GENERAL -->
-    <header class="neu-surface" style="padding: 1.35rem 1.45rem; margin-bottom: 1.2rem;">
-      <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1rem;">
-        <div style="max-width: 720px;">
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.55rem;">
-            <span class="pill pill-aventurine"><span class="ether-dot"></span> Escuadrón de 5 Agentes</span>
-            <span class="pill pill-olive">Estética Militar Etérea · TEDS V2.0</span>
-          </div>
-          <h1 style="margin: 0; font-size: clamp(1.4rem, 3.2vw, 2.05rem); font-weight: 800; letter-spacing: -0.025em;">
-            Ejército de Agentes · Guía Visual para Manny Mac
-          </h1>
-          <p class="plain-text" style="margin-top: 0.45rem;">
-            Un equipo de 5 asistentes automáticos que trabajan en orden, se pasan solo los datos necesarios y cuidan el presupuesto.
-          </p>
-          <div class="tech-note">
-            <span class="tech-badge">Tecnicismo</span>
-            Arquitectura de Nailea M. Falcón Triana · POO + <span class="mono">asyncio</span> + <span class="mono">Pydantic</span> + <span class="mono">Ollama</span> + <span class="mono">MCP</span> + <span class="mono">Hermes</span>.
-          </div>
-        </div>
+<header class="alHud"><div class="orb"></div><strong>ALRO <span style="color:#007dbc">/</span> Agentes</strong><small>Laboratorio de Manny Mac</small><span class="alTag">Simulación local</span><button class="alBtn" onclick="switchTab(1)">Simular una orden →</button></header>
+<nav class="alSide" aria-label="Secciones" role="tablist">
+<button role="tab" aria-controls="panel-0" aria-selected="true" id="tab-0" class="active" onclick="switchTab(0)"><svg viewBox="0 0 24 24"><path d="M3 20h18 M6 16v-5 M12 16V4 M18 16V8"/></svg>Datos</button>
+<button role="tab" aria-controls="panel-1" aria-selected="false" id="tab-1" class="" onclick="switchTab(1)"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4z M14 14h6v6h-6z M10 7h7v7 M7 10v7h7"/></svg>Agentes</button>
+<button role="tab" aria-controls="panel-2" aria-selected="false" id="tab-2" class="" onclick="switchTab(2)"><svg viewBox="0 0 24 24"><path d="M12 2v20 M17 6H9a3 3 0 0 0 0 6h6a3 3 0 0 1 0 6H7"/></svg>Costos</button>
+<button role="tab" aria-controls="panel-3" aria-selected="false" id="tab-3" class="" onclick="switchTab(3)"><svg viewBox="0 0 24 24"><path d="M9 3h6v5H9z M12 8v4H5v4 M12 12h7v4 M2 16h6v5H2z M16 16h6v5h-6z"/></svg>Árbol</button>
 
-        <div class="neu-well" style="padding: 0.8rem 0.95rem; min-width: 225px;">
-          <div style="font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--teds-accent-olive);">
-            Idea Central en Simple
-          </div>
-          <p class="plain-text-sm" style="margin-top: 0.25rem; font-weight: 600; color: var(--teds-ink);">
-            Cada agente hace 1 trabajo claro y no carga textos gigantes.
-          </p>
-          <div class="tech-note" style="margin-top: 0.4rem; padding: 0.3rem 0.5rem; font-size: 0.68rem;">
-            <span class="tech-badge">Tecnicismo</span>
-            Payloads mínimos tipados + semáforos <span class="mono">asyncio</span>.
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <!-- BARRA DE 3 PESTAÑAS -->
-    <noscript>Activa JavaScript y abre este archivo en un navegador.</noscript>
-    <p style="padding:1rem;line-height:1.6"><strong>Laboratorio local · Simulación sin servicios externos.</strong> Elige una pestaña. Para probar una orden usa «Ejecutar flujo completo» o el botón de inicio rápido. Los mensajes, acciones, precios y probabilidades son ejemplos.</p>
-    <nav class="neu-surface tab-bar" role="tablist" aria-label="Secciones principales">
-      <button id="tab-1" role="tab" aria-selected="true" onclick="switchTab(1)" class="tab-btn active">
-        <span class="tab-title">1. Muestra 1 · Journey Map</span>
-        <span class="tab-sub">Paso a paso visual de cómo trabajan los 5 agentes</span>
-      </button>
-      <button id="tab-2" role="tab" aria-selected="false" onclick="switchTab(2)" class="tab-btn">
-        <span class="tab-title">2. Requerimientos y Costos</span>
-        <span class="tab-sub">Qué se ocupa y cuánto cuesta aprox. al mes en 3 niveles</span>
-      </button>
-      <button id="tab-3" role="tab" aria-selected="false" onclick="switchTab(3)" class="tab-btn">
-        <span class="tab-title">3. Árbol Montecarlo y Herramientas</span>
-        <span class="tab-sub">Simulación de escenarios y qué herramienta conviene</span>
-      </button>
-    </nav>
-
-    <!-- =====================================================================
-         PESTAÑA 1: MUESTRA 1 · DIAGRAMA DE 3 ETAPAS + SIMULACIÓN AUTOMÁTICA
-         ===================================================================== -->
-    <section id="panel-1" role="tabpanel" aria-labelledby="tab-1" style="display: flex; flex-direction: column; gap: 1.25rem;"><div class="neu-surface" style="padding:1rem;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+</nav>
+<noscript>Activa JavaScript en el navegador para consultar las gráficas.</noscript>
+<section id="panel-0" class="alView" role="tabpanel" aria-labelledby="tab-0">
+<div class="alTitle"><div><div class="alKicker">Monte Carlo &nbsp; / &nbsp; Semilla 42</div><h1>Rendimiento simulado</h1><div class="alSub">Selecciona una arquitectura para explorar su distribución y convergencia.</div></div>
+<select id="drawCount" class="alInset" aria-label="Sorteos por arquitectura" onchange="dashboard(profile,Number(this.value))"><option value="500">500 sorteos</option><option value="2000">2,000 sorteos</option><option value="10000">10,000 sorteos</option><option value="100000">100,000 sorteos</option><option value="1000000" selected>1,000,000 sorteos</option></select></div>
+<div class="alCards" id="kpis"></div>
+<div class="alRow" id="charts" aria-live="polite"></div>
+<div class="alRow">
+<article class="alCard"><div class="alBetween"><h2>Costo mensual del VPS</h2><button class="alInset" onclick="openCalc()">Calculadora ↗</button></div><div class="alSub">Tareas por mes · 85 % local · escala de 0 a 70 USD</div><div id="costChart"></div><div class="alSub">Los intervalos se calculan con los supuestos del simulador.</div></article>
+<article class="alCard"><h2>Revisar una prueba de Qwen</h2><p class="alSub">Abre un informe JSON del notebook o del piloto local para comparar cada respuesta con la esperada. El archivo se procesa en este dispositivo.</p><input aria-label="Informe de inferencia JSON" type="file" accept=".json" onchange="readEvidence(this)" /><pre id="evidence" aria-live="polite"></pre></article>
+</div><div class="alSub">Nailea M. Falcón Triana · Las frecuencias proceden de probabilidades configuradas. Para medir calidad real, revisa la prueba de Qwen.</div>
+</section>
+    <section id="panel-1" class="hidden alView" role="tabpanel" aria-labelledby="tab-1" style="display: flex; flex-direction: column; gap: 1.25rem;"><div class="neu-surface" style="padding:1rem;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
 <strong>Inicio rápido</strong>
 <button class="neu-btn" onclick="launch('safe')">1 · Prototipo</button>
 <button class="neu-btn" onclick="launch('approval')">2 · Revisión humana</button>
@@ -733,7 +753,7 @@
           <button type="button" id="flow-card-1" onclick="focusStage(1)" class="flow-stage-card is-focus">
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; margin-bottom: 0.3rem;">
               <span class="pill pill-aventurine mono" style="padding: 0.16rem 0.55rem; font-size: 0.66rem;">ETAPA 1 · DECISIÓN</span>
-              <span class="mono" style="font-size: 0.72rem; font-weight: 800; color: #0B6752;">Local vs. 24/7 →</span>
+              <span class="mono" style="font-size: 0.72rem; font-weight: 800; color: #065d99;">Local vs. 24/7 →</span>
             </div>
             <div style="font-size: 0.88rem; font-weight: 800; color: var(--teds-ink);">Manny elige dónde correrlo</div>
             <div class="plain-text-sm" style="font-size: 0.76rem; margin-top: 0.15rem;">En su compu ($0, rápido) o en nube 24/7.</div>
@@ -742,7 +762,7 @@
           <button type="button" id="flow-card-2" onclick="focusStage(2)" class="flow-stage-card">
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; margin-bottom: 0.3rem;">
               <span class="pill pill-olive mono" style="padding: 0.16rem 0.55rem; font-size: 0.66rem;">ETAPA 2 · FILÓSOFOS</span>
-              <span class="mono" style="font-size: 0.72rem; font-weight: 800; color: #3F5E38;">Sin deadlock →</span>
+              <span class="mono" style="font-size: 0.72rem; font-weight: 800; color: #244f95;">Sin deadlock →</span>
             </div>
             <div style="font-size: 0.88rem; font-weight: 800; color: var(--teds-ink);">Cena de los filósofos y turnos</div>
             <div class="plain-text-sm" style="font-size: 0.76rem; margin-top: 0.15rem;">Fichas y semáforos reparten el turno sin trabarse.</div>
@@ -796,39 +816,39 @@
           <svg viewBox="0 0 880 235" style="width: 100%; min-width: 580px; height: auto; display: block;" role="img" aria-label="Ilustración de Manny decidiendo entre Local PC, VPS Docker o Nube 24/7">
             <!-- Personaje Ilustrado: Manny -->
             <g class="anim-float">
-              <circle cx="92" cy="90" r="26" fill="#3F5E38" stroke="#162219" stroke-width="2" />
+              <circle cx="92" cy="90" r="26" fill="#244f95" stroke="#132e51" stroke-width="2" />
               <circle cx="92" cy="86" r="15" fill="#E8D2B5" />
-              <path d="M84 82 Q92 75 100 82" fill="none" stroke="#162219" stroke-width="2.2" stroke-linecap="round" />
-              <circle cx="87" cy="86" r="1.7" fill="#162219" />
-              <circle cx="97" cy="86" r="1.7" fill="#162219" />
-              <path d="M87 92 Q92 96 97 92" fill="none" stroke="#162219" stroke-width="1.8" stroke-linecap="round" />
-              <path d="M64 150 Q64 120 92 120 Q120 120 120 150 Z" fill="#107C63" stroke="#162219" stroke-width="2" />
+              <path d="M84 82 Q92 75 100 82" fill="none" stroke="#132e51" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="87" cy="86" r="1.7" fill="#132e51" />
+              <circle cx="97" cy="86" r="1.7" fill="#132e51" />
+              <path d="M87 92 Q92 96 97 92" fill="none" stroke="#132e51" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M64 150 Q64 120 92 120 Q120 120 120 150 Z" fill="#007fc2" stroke="#132e51" stroke-width="2" />
               <rect x="64" y="156" width="56" height="22" rx="8" fill="#D5E0D0" />
-              <text x="92" y="171" text-anchor="middle" font-size="9.5" font-weight="800" fill="#162219" class="mono">MANNY MAC</text>
+              <text x="92" y="171" text-anchor="middle" font-size="9.5" font-weight="800" fill="#132e51" class="mono">MANNY MAC</text>
             </g>
 
             <!-- Globo de Diálogo de Manny -->
-            <rect x="142" y="28" width="316" height="86" rx="16" fill="#F3F8F1" stroke="#107C63" stroke-width="2" />
-            <polygon points="142,80 126,90 142,98" fill="#F3F8F1" stroke="#107C63" stroke-width="2" />
+            <rect x="142" y="28" width="316" height="86" rx="16" fill="#F3F8F1" stroke="#007fc2" stroke-width="2" />
+            <polygon points="142,80 126,90 142,98" fill="#F3F8F1" stroke="#007fc2" stroke-width="2" />
             <line x1="142" y1="82" x2="142" y2="96" stroke="#F3F8F1" stroke-width="3" />
-            <text x="158" y="52" font-size="10.8" font-weight="800" fill="#162219">
+            <text x="158" y="52" font-size="10.8" font-weight="800" fill="#132e51">
               "¿Lo corremos en LOCAL ($0 en PC),"
             </text>
-            <text x="158" y="70" font-size="10.8" font-weight="800" fill="#162219">
+            <text x="158" y="70" font-size="10.8" font-weight="800" fill="#132e51">
               "en VPS + DOCKER (SSH) o en NUBE 24/7?"
             </text>
-            <text id="svg-manny-choice-tag" x="158" y="96" font-size="9.2" font-weight="800" fill="#0B6752" class="mono">
+            <text id="svg-manny-choice-tag" x="158" y="96" font-size="9.2" font-weight="800" fill="#065d99" class="mono">
               ELECCIÓN ACTUAL: LOCAL (PC · ~$0 · BAJA LATENCIA)
             </text>
 
             <!-- Conectores a 3 Opciones -->
-            <path id="svg-branch-local" d="M 458 50 C 505 50, 505 46, 548 46" fill="none" stroke="#107C63" stroke-width="3.5" class="anim-dash" />
+            <path id="svg-branch-local" d="M 458 50 C 505 50, 505 46, 548 46" fill="none" stroke="#007fc2" stroke-width="3.5" class="anim-dash" />
             <path id="svg-branch-vps" d="M 458 72 C 505 72, 505 118, 548 118" fill="none" stroke="#7E947A" stroke-width="2" stroke-dasharray="5 5" />
             <path id="svg-branch-cloud" d="M 458 94 C 505 94, 505 190, 548 190" fill="none" stroke="#7E947A" stroke-width="2" stroke-dasharray="5 5" />
 
             <!-- Opción 1: Local -->
             <g onclick="chooseMannyMode('local')" style="cursor: pointer;">
-              <rect id="svg-box-local" x="548" y="14" width="312" height="62" rx="13" fill="#107C63" stroke="#0B6752" stroke-width="2.2" />
+              <rect id="svg-box-local" x="548" y="14" width="312" height="62" rx="13" fill="#007fc2" stroke="#065d99" stroke-width="2.2" />
               <text x="564" y="36" font-size="10.5" font-weight="800" fill="#FFFFFF">1. LOCAL · En tu compu (Ollama + GGUF)</text>
               <text x="564" y="53" font-size="9" fill="#E3F8F1">Casi $0 · privacidad · modelos de Kaggle LoRA/GGUF</text>
               <text x="564" y="68" font-size="8.4" font-weight="700" fill="#C9EFE2" class="mono">localhost:11434 · temp=0 · pruebas rápidas</text>
@@ -836,17 +856,17 @@
 
             <!-- Opción 2: VPS + Docker + SSH -->
             <g onclick="chooseMannyMode('vps_docker')" style="cursor: pointer;">
-              <rect id="svg-box-vps" x="548" y="86" width="312" height="62" rx="13" fill="#E8EFE4" stroke="#3F5E38" stroke-width="1.8" />
-              <text x="564" y="108" font-size="10.5" font-weight="800" fill="#162219">2. VPS + DOCKER · Despliegue vía SSH</text>
-              <text x="564" y="125" font-size="9" fill="#394D3F">Probar en local y subir contenedor al VPS (Hostinger)</text>
-              <text x="564" y="140" font-size="8.4" font-weight="700" fill="#3F5E38" class="mono">docker compose up -d · MCP · Hermes Kanban</text>
+              <rect id="svg-box-vps" x="548" y="86" width="312" height="62" rx="13" fill="#eaf3fc" stroke="#244f95" stroke-width="1.8" />
+              <text x="564" y="108" font-size="10.5" font-weight="800" fill="#132e51">2. VPS + DOCKER · Despliegue vía SSH</text>
+              <text x="564" y="125" font-size="9" fill="#344e70">Probar en local y subir contenedor al VPS (Hostinger)</text>
+              <text x="564" y="140" font-size="8.4" font-weight="700" fill="#244f95" class="mono">docker compose up -d · MCP · Hermes Kanban</text>
             </g>
 
             <!-- Opción 3: Nube 24/7 Híbrido -->
             <g onclick="chooseMannyMode('cloud_24_7')" style="cursor: pointer;">
-              <rect id="svg-box-cloud" x="548" y="158" width="312" height="64" rx="13" fill="#E8EFE4" stroke="#9E6B24" stroke-width="1.8" />
-              <text x="564" y="180" font-size="10.5" font-weight="800" fill="#162219">3. NUBE 24/7 · Híbrido (Local + Cloud)</text>
-              <text x="564" y="197" font-size="9" fill="#394D3F">Encendido todo el día · cuidando gasto de tokens</text>
+              <rect id="svg-box-cloud" x="548" y="158" width="312" height="64" rx="13" fill="#eaf3fc" stroke="#9E6B24" stroke-width="1.8" />
+              <text x="564" y="180" font-size="10.5" font-weight="800" fill="#132e51">3. NUBE 24/7 · Híbrido (Local + Cloud)</text>
+              <text x="564" y="197" font-size="9" fill="#344e70">Encendido todo el día · cuidando gasto de tokens</text>
               <text x="564" y="213" font-size="8.4" font-weight="700" fill="#845718" class="mono">Orquestador selectivo + obreros ligeros</text>
             </g>
           </svg>
@@ -915,9 +935,9 @@
           <div class="neu-well" style="padding: 0.7rem; overflow-x: auto;">
             <svg id="philosophers-svg" viewBox="0 0 520 330" style="width: 100%; min-width: 380px; height: auto; display: block;" role="img" aria-label="Escena animada de la cena de los 5 agentes filósofos compartiendo fichas de recursos">
               <circle cx="260" cy="165" r="102" fill="none" stroke="#89A487" stroke-width="1.4" stroke-dasharray="6 6" class="anim-orbit" />
-              <circle cx="260" cy="165" r="56" fill="#E3EAE0" stroke="#6B8A63" stroke-width="2" />
-              <text x="260" y="157" text-anchor="middle" font-size="9.2" font-weight="800" fill="#3F5E38">SEMÁFORO</text>
-              <text id="phil-center-status" x="260" y="174" text-anchor="middle" font-size="8.4" font-weight="800" fill="#0B6752" class="mono">ORDEN OK</text>
+              <circle cx="260" cy="165" r="56" fill="#E3EAE0" stroke="#5084bc" stroke-width="2" />
+              <text x="260" y="157" text-anchor="middle" font-size="9.2" font-weight="800" fill="#244f95">SEMÁFORO</text>
+              <text id="phil-center-status" x="260" y="174" text-anchor="middle" font-size="8.4" font-weight="800" fill="#065d99" class="mono">ORDEN OK</text>
 
               <g id="phil-forks-layer"></g>
               <g id="phil-seats-layer"></g>
@@ -1032,16 +1052,16 @@
             </defs>
 
             <rect x="20" y="10" width="940" height="28" rx="10" fill="#DDE6D8" />
-            <text x="34" y="28" font-size="10.2" font-weight="800" fill="#3F5E38">TABLERO HERMES:</text>
-            <text id="svg-hermes-badge" x="155" y="28" font-size="10.2" font-weight="800" fill="#107C63" class="mono">TARJETA-101 · POR HACER</text>
-            <text x="565" y="28" font-size="10" font-weight="700" fill="#5A7060">MENSAJE ACTIVO:</text>
-            <text id="svg-data-badge" x="688" y="28" font-size="10.2" font-weight="800" fill="#162219" class="mono">PedidoInicial</text>
+            <text x="34" y="28" font-size="10.2" font-weight="800" fill="#244f95">TABLERO HERMES:</text>
+            <text id="svg-hermes-badge" x="155" y="28" font-size="10.2" font-weight="800" fill="#007fc2" class="mono">TARJETA-101 · POR HACER</text>
+            <text x="565" y="28" font-size="10" font-weight="700" fill="#536987">MENSAJE ACTIVO:</text>
+            <text id="svg-data-badge" x="688" y="28" font-size="10.2" font-weight="800" fill="#132e51" class="mono">PedidoInicial</text>
 
-            <line x1="146" y1="120" x2="176" y2="120" stroke="#6B8A63" stroke-width="2.5" class="anim-dash" />
-            <line x1="302" y1="120" x2="332" y2="120" stroke="#6B8A63" stroke-width="2.5" class="anim-dash" />
-            <line x1="458" y1="120" x2="488" y2="120" stroke="#6B8A63" stroke-width="2.5" class="anim-dash" />
-            <line x1="614" y1="120" x2="644" y2="120" stroke="#6B8A63" stroke-width="2.5" class="anim-dash" />
-            <line x1="770" y1="120" x2="800" y2="120" stroke="#6B8A63" stroke-width="2.5" class="anim-dash" />
+            <line x1="146" y1="120" x2="176" y2="120" stroke="#5084bc" stroke-width="2.5" class="anim-dash" />
+            <line x1="302" y1="120" x2="332" y2="120" stroke="#5084bc" stroke-width="2.5" class="anim-dash" />
+            <line x1="458" y1="120" x2="488" y2="120" stroke="#5084bc" stroke-width="2.5" class="anim-dash" />
+            <line x1="614" y1="120" x2="644" y2="120" stroke="#5084bc" stroke-width="2.5" class="anim-dash" />
+            <line x1="770" y1="120" x2="800" y2="120" stroke="#5084bc" stroke-width="2.5" class="anim-dash" />
 
             <g id="journey-svg-nodes"></g>
           </svg>
@@ -1115,7 +1135,7 @@
     <!-- =====================================================================
          PESTAÑA 2: REQUERIMIENTOS Y COSTOS (3 NIVELES + GRÁFICA SVG + FILTRO)
          ===================================================================== -->
-    <section id="panel-2" role="tabpanel" aria-labelledby="tab-2" class="hidden" style="display: flex; flex-direction: column; gap: 1.2rem;">
+    <section id="panel-2" role="tabpanel" aria-labelledby="tab-2" class="hidden alView" style="display: flex; flex-direction: column; gap: 1.2rem;">
       <!-- Selector de Nivel + Calculadora Interactiva de Costo Mensual y Recursos -->
       <div class="neu-surface" style="padding: 1.25rem;">
         <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.9rem;">
@@ -1196,7 +1216,7 @@
                 <div style="font-size: 0.68rem; font-weight: 800; text-transform: uppercase; color: var(--teds-ink-muted);">
                   Costo Mensual Estimado
                 </div>
-                <div id="calc-cost-output" class="mono" style="font-size: 1.25rem; font-weight: 800; color: #0B6752;">
+                <div id="calc-cost-output" class="mono" style="font-size: 1.25rem; font-weight: 800; color: #065d99;">
                   ~$0 – $5 USD / mes
                 </div>
               </div>
@@ -1226,21 +1246,21 @@
               <line x1="126" y1="148" x2="466" y2="148" stroke="#7D947A" stroke-width="1.4" />
 
               <!-- Fila Nivel 1 -->
-              <text x="6" y="42" font-size="10.5" font-weight="800" fill="#0B6752">Nivel 1 · MVP</text>
-              <rect x="132" y="25" width="44" height="22" rx="7" fill="#107C63" />
-              <rect id="svg-lvl1-dyn" x="176" y="25" width="24" height="22" rx="6" fill="#6B8A63" opacity="0.7" />
-              <text id="svg-lvl1-text" x="208" y="40" font-size="9.5" font-weight="800" fill="#162219" class="mono">~$0–$5/mo</text>
+              <text x="6" y="42" font-size="10.5" font-weight="800" fill="#065d99">Nivel 1 · MVP</text>
+              <rect x="132" y="25" width="44" height="22" rx="7" fill="#007fc2" />
+              <rect id="svg-lvl1-dyn" x="176" y="25" width="24" height="22" rx="6" fill="#5084bc" opacity="0.7" />
+              <text id="svg-lvl1-text" x="208" y="40" font-size="9.5" font-weight="800" fill="#132e51" class="mono">~$0–$5/mo</text>
 
               <!-- Fila Nivel 2 -->
-              <text x="6" y="84" font-size="10.5" font-weight="800" fill="#3F5E38">Nivel 2 · VPS</text>
-              <rect x="132" y="67" width="115" height="22" rx="7" fill="#3F5E38" />
-              <rect id="svg-lvl2-dyn" x="247" y="67" width="38" height="22" rx="6" fill="#107C63" opacity="0.65" />
-              <text id="svg-lvl2-text" x="292" y="82" font-size="9.5" font-weight="800" fill="#162219" class="mono">~$15–$40/mo</text>
+              <text x="6" y="84" font-size="10.5" font-weight="800" fill="#244f95">Nivel 2 · VPS</text>
+              <rect x="132" y="67" width="115" height="22" rx="7" fill="#244f95" />
+              <rect id="svg-lvl2-dyn" x="247" y="67" width="38" height="22" rx="6" fill="#007fc2" opacity="0.65" />
+              <text id="svg-lvl2-text" x="292" y="82" font-size="9.5" font-weight="800" fill="#132e51" class="mono">~$15–$40/mo</text>
 
               <!-- Fila Nivel 3 -->
               <text x="6" y="126" font-size="10.5" font-weight="800" fill="#845718">Nivel 3 · Global</text>
               <rect x="132" y="109" width="225" height="22" rx="7" fill="#9E6B24" />
-              <rect id="svg-lvl3-dyn" x="357" y="109" width="42" height="22" rx="6" fill="#3F5E38" opacity="0.65" />
+              <rect id="svg-lvl3-dyn" x="357" y="109" width="42" height="22" rx="6" fill="#244f95" opacity="0.65" />
               <text id="svg-lvl3-text" x="404" y="124" font-size="9.5" font-weight="800" fill="#845718" class="mono">$500–$3k+</text>
             </svg>
           </div>
@@ -1249,10 +1269,10 @@
 
       <!-- 3 Tarjetas de Niveles: Explicación Sencilla Arriba + Tecnicismo Debajo -->
       <div class="grid-3">
-        <article id="lvl-card-1" class="neu-card is-selected" style="padding: 1.15rem; border-top: 4px solid #107C63;">
+        <article id="lvl-card-1" class="neu-card is-selected" style="padding: 1.15rem; border-top: 4px solid #007fc2;">
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.45rem;">
             <span class="pill pill-aventurine">NIVEL 1 · MVP</span>
-            <span class="mono" style="font-size: 0.84rem; font-weight: 800; color: #0B6752;">~$0 – $5 / mes</span>
+            <span class="mono" style="font-size: 0.84rem; font-weight: 800; color: #065d99;">~$0 – $5 / mes</span>
           </div>
           <h3 style="margin: 0.6rem 0 0.25rem; font-size: 0.98rem; font-weight: 800;">
             Arrancar en tu compu y probar con Manny
@@ -1266,10 +1286,10 @@
           </div>
         </article>
 
-        <article id="lvl-card-2" class="neu-card" style="padding: 1.15rem; border-top: 4px solid #3F5E38;">
+        <article id="lvl-card-2" class="neu-card" style="padding: 1.15rem; border-top: 4px solid #244f95;">
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.45rem;">
             <span class="pill pill-olive">NIVEL 2 · INTERMEDIO</span>
-            <span class="mono" style="font-size: 0.84rem; font-weight: 800; color: #3F5E38;">~$15 – $40 / mes</span>
+            <span class="mono" style="font-size: 0.84rem; font-weight: 800; color: #244f95;">~$15 – $40 / mes</span>
           </div>
           <h3 style="margin: 0.6rem 0 0.25rem; font-size: 0.98rem; font-weight: 800;">
             Prendido 24/7 en servidor con gasto medido
@@ -1347,7 +1367,7 @@
     <!-- =====================================================================
          PESTAÑA 3: ÁRBOL MONTECARLO Y HERRAMIENTAS
          ===================================================================== -->
-    <section id="panel-3" role="tabpanel" aria-labelledby="tab-3" class="hidden" style="display: flex; flex-direction: column; gap: 1.2rem;">
+    <section id="panel-3" role="tabpanel" aria-labelledby="tab-3" class="hidden alView" style="display: flex; flex-direction: column; gap: 1.2rem;">
       <!-- Árbol Visual Tipo Montecarlo + Simulación Multi-Prueba -->
       <div class="neu-surface" style="padding: 1.25rem;">
         <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.85rem;">
@@ -1394,55 +1414,55 @@
           <!-- Árbol SVG Ramificado -->
           <div class="neu-well" style="padding: 0.75rem; overflow-x: auto;">
             <svg viewBox="0 0 560 255" style="width: 100%; min-width: 430px; height: auto; display: block;" role="img" aria-label="Árbol visual de posibilidades tipo Montecarlo para herramientas">
-              <rect x="12" y="98" width="122" height="58" rx="14" fill="#3F5E38" />
+              <rect x="12" y="98" width="122" height="58" rx="14" fill="#244f95" />
               <text x="73" y="122" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">IDEA DE MANNY</text>
               <text x="73" y="139" text-anchor="middle" font-size="8.8" fill="#DFECDB" class="mono">5 Agentes + MCP</text>
 
-              <path id="svg-mc-line-local" d="M 134 114 C 175 114, 175 44, 214 44" fill="none" stroke="#107C63" stroke-width="3.5" />
+              <path id="svg-mc-line-local" d="M 134 114 C 175 114, 175 44, 214 44" fill="none" stroke="#007fc2" stroke-width="3.5" />
               <path id="svg-mc-line-vps" d="M 134 127 C 175 127, 175 127, 214 127" fill="none" stroke="#7E947A" stroke-width="2" stroke-dasharray="4 3" />
               <path id="svg-mc-line-cloud" d="M 134 140 C 175 140, 175 210, 214 210" fill="none" stroke="#7E947A" stroke-width="2" stroke-dasharray="4 3" />
 
               <g onclick="selectMcPath('local')" style="cursor: pointer;">
-                <rect id="svg-mc-box-local" x="214" y="18" width="154" height="52" rx="12" fill="#107C63" stroke="#0B6752" stroke-width="2" />
+                <rect id="svg-mc-box-local" x="214" y="18" width="154" height="52" rx="12" fill="#007fc2" stroke="#065d99" stroke-width="2" />
                 <text x="291" y="40" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">A · Ollama + Gratis</text>
                 <text x="291" y="56" text-anchor="middle" font-size="8.5" fill="#DCF5ED" class="mono">Éxito 82% · ~$0–$5/mo</text>
               </g>
 
               <g onclick="selectMcPath('vps')" style="cursor: pointer;">
-                <rect id="svg-mc-box-vps" x="214" y="101" width="154" height="52" rx="12" fill="#E8EFE4" stroke="#3F5E38" stroke-width="1.6" />
-                <text x="291" y="123" text-anchor="middle" font-size="10" font-weight="800" fill="#162219">B · VPS + Híbrido</text>
-                <text x="291" y="139" text-anchor="middle" font-size="8.5" fill="#394D3F" class="mono">Éxito 91% · ~$15–$40/mo</text>
+                <rect id="svg-mc-box-vps" x="214" y="101" width="154" height="52" rx="12" fill="#eaf3fc" stroke="#244f95" stroke-width="1.6" />
+                <text x="291" y="123" text-anchor="middle" font-size="10" font-weight="800" fill="#132e51">B · VPS + Híbrido</text>
+                <text x="291" y="139" text-anchor="middle" font-size="8.5" fill="#344e70" class="mono">Éxito 91% · ~$15–$40/mo</text>
               </g>
 
               <g onclick="selectMcPath('cloud')" style="cursor: pointer;">
-                <rect id="svg-mc-box-cloud" x="214" y="184" width="154" height="52" rx="12" fill="#E8EFE4" stroke="#9E6B24" stroke-width="1.6" />
-                <text x="291" y="206" text-anchor="middle" font-size="10" font-weight="800" fill="#162219">C · Enterprise</text>
-                <text x="291" y="222" text-anchor="middle" font-size="8.5" fill="#394D3F" class="mono">Éxito 95% · $500–$3k+</text>
+                <rect id="svg-mc-box-cloud" x="214" y="184" width="154" height="52" rx="12" fill="#eaf3fc" stroke="#9E6B24" stroke-width="1.6" />
+                <text x="291" y="206" text-anchor="middle" font-size="10" font-weight="800" fill="#132e51">C · Enterprise</text>
+                <text x="291" y="222" text-anchor="middle" font-size="8.5" fill="#344e70" class="mono">Éxito 95% · $500–$3k+</text>
               </g>
 
-              <line x1="368" y1="44" x2="410" y2="32" stroke="#107C63" stroke-width="2" />
+              <line x1="368" y1="44" x2="410" y2="32" stroke="#007fc2" stroke-width="2" />
               <line x1="368" y1="44" x2="410" y2="64" stroke="#9E6B24" stroke-width="1.6" stroke-dasharray="3 3" />
 
-              <line x1="368" y1="127" x2="410" y2="115" stroke="#3F5E38" stroke-width="2" />
+              <line x1="368" y1="127" x2="410" y2="115" stroke="#244f95" stroke-width="2" />
               <line x1="368" y1="127" x2="410" y2="147" stroke="#9E6B24" stroke-width="1.6" stroke-dasharray="3 3" />
 
               <line x1="368" y1="210" x2="410" y2="198" stroke="#9E6B24" stroke-width="2" />
-              <line x1="368" y1="210" x2="410" y2="228" stroke="#5A7060" stroke-width="1.6" stroke-dasharray="3 3" />
+              <line x1="368" y1="210" x2="410" y2="228" stroke="#536987" stroke-width="1.6" stroke-dasharray="3 3" />
 
               <rect x="410" y="16" width="138" height="27" rx="8" fill="#D5EFE6" />
-              <text x="479" y="33" text-anchor="middle" font-size="8.4" font-weight="800" fill="#0B6752" class="mono">MVP listo hoy ($0)</text>
+              <text x="479" y="33" text-anchor="middle" font-size="8.4" font-weight="800" fill="#065d99" class="mono">MVP listo hoy ($0)</text>
               <rect x="410" y="49" width="138" height="26" rx="8" fill="#F2E6D0" />
               <text x="479" y="66" text-anchor="middle" font-size="8.4" font-weight="700" fill="#845718" class="mono">Límite RAM de PC</text>
 
               <rect x="410" y="100" width="138" height="27" rx="8" fill="#DFECDB" />
-              <text x="479" y="117" text-anchor="middle" font-size="8.4" font-weight="800" fill="#3F5E38" class="mono">24/7 con control</text>
+              <text x="479" y="117" text-anchor="middle" font-size="8.4" font-weight="800" fill="#244f95" class="mono">24/7 con control</text>
               <rect x="410" y="133" width="138" height="26" rx="8" fill="#F2E6D0" />
               <text x="479" y="150" text-anchor="middle" font-size="8.4" font-weight="700" fill="#845718" class="mono">Vigilar tokens API</text>
 
               <rect x="410" y="183" width="138" height="27" rx="8" fill="#DFECDB" />
-              <text x="479" y="200" text-anchor="middle" font-size="8.4" font-weight="800" fill="#162219" class="mono">Alta capacidad</text>
+              <text x="479" y="200" text-anchor="middle" font-size="8.4" font-weight="800" fill="#132e51" class="mono">Alta capacidad</text>
               <rect x="410" y="215" width="138" height="25" rx="8" fill="#E3E8E1" />
-              <text x="479" y="231" text-anchor="middle" font-size="8.4" font-weight="700" fill="#5A7060" class="mono">Costo alto si escala</text>
+              <text x="479" y="231" text-anchor="middle" font-size="8.4" font-weight="700" fill="#536987" class="mono">Costo alto si escala</text>
             </svg>
           </div>
 
@@ -1460,18 +1480,18 @@
             <div class="stat-tile">
               <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.4rem;">
                 <span id="mc-sim-counter" style="font-size: 0.74rem; font-weight: 800;">Simulación base (500 corridas)</span>
-                <span id="mc-sim-pcts" class="mono" style="font-size: 0.72rem; font-weight: 800; color: #0B6752;"></span>
+                <span id="mc-sim-pcts" class="mono" style="font-size: 0.72rem; font-weight: 800; color: #065d99;"></span>
               </div>
               <svg viewBox="0 0 420 28" style="width: 100%; height: auto; display: block;" role="img" aria-label="Distribución visual de resultados exitosos, ajustes y presión de costo">
                 <rect x="0" y="5" width="420" height="18" rx="9" fill="#CBD5C6" />
-                <rect id="mc-seg-ok" x="0" y="5" width="340" height="18" rx="9" fill="#107C63" />
+                <rect id="mc-seg-ok" x="0" y="5" width="340" height="18" rx="9" fill="#007fc2" />
                 <rect id="mc-seg-adj" x="340" y="5" width="54" height="18" fill="#9E6B24" />
-                <rect id="mc-seg-cost" x="394" y="5" width="26" height="18" rx="9" fill="#5A7060" />
+                <rect id="mc-seg-cost" x="394" y="5" width="26" height="18" rx="9" fill="#536987" />
               </svg>
               <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.4rem; font-size: 0.69rem; font-weight: 700; color: var(--teds-ink-secondary);">
-                <span><strong style="color: #107C63;">■</strong> Éxito determinista</span>
+                <span><strong style="color: #007fc2;">■</strong> Éxito determinista</span>
                 <span><strong style="color: #9E6B24;">■</strong> Pausa Gatekeeper / ajuste</span>
-                <span><strong style="color: #5A7060;">■</strong> Límite / sobrecosto</span>
+                <span><strong style="color: #536987;">■</strong> Límite / sobrecosto</span>
               </div>
             </div>
           </div>
@@ -1572,13 +1592,85 @@
       document.getElementById('stage-section-3').scrollIntoView({block:'start'});
     }
     function switchTab(tab){
-      for (let n=1;n<=3;n++){
+      if(window.scrollTo)window.scrollTo(0,0);
+      for (let n=0;n<=3;n++){
         const button=document.getElementById('tab-'+n);
         button.classList.toggle('active',n===tab);
         button.setAttribute('aria-selected',String(n===tab));
         document.getElementById('panel-'+n).classList.toggle('hidden',n!==tab);
       }
     }
+        // ALRO · adaptación de Sparkline y tarjetas KPI al visor sin dependencias
+    const byId=id=>document.getElementById(id);
+    const keys=['local','vps','cloud'], names=['Local','VPS híbrido','Nube'];
+    const colors=['#097dc1','#6556d3','#bd580a'];
+    const fmt=n=>n.toLocaleString('es-MX');
+    const dot=i=>'<i class="alKey" style="background:'+colors[i]+'"></i>';
+    const cache=new Map();
+    let profile=1, count=1000000;
+    function runAt(i,n){
+      const key=i+'-'+n;
+      if(!cache.has(key))cache.set(key,sample(keys[i],n,42));
+      return cache.get(key);
+    }
+    function spark(data,color){
+      const min=Math.min(...data),max=Math.max(...data),range=max-min||1;
+      const pts=data.map((v,i)=> (i/(data.length-1))*72+','+(28-((v-min)/range)*28)).join(' ');
+      return `<svg class="alSpark" viewBox="0 0 72 28" aria-hidden="true"><polyline class="alDraw" pathLength="1" points="${pts}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72" cy="${28-(data[data.length-1]-min)/range*28}" r="2.5" fill="${color}"/></svg>`;
+    }
+    function dashboard(idx,n){
+      profile=idx;count=n;
+      const steps=[50,100,200,500,2000,10000,100000,1000000].filter(x=>x<=n);
+      const paths=keys.map((k,i)=>steps.map(t=>100*runAt(i,t).success/t));
+      const pct=x=>(100*x/n).toFixed(4)+'%';
+      byId('kpis').innerHTML=names.map((name,i)=>{
+        const r=runAt(i,n);
+        return `<button class="alCard" style="--lag:${i*.08}s" aria-pressed="${idx===i}" onclick="dashboard(${i},count)"><div class="alBetween"><b>${dot(i)}${name}</b></div><div class="alBetween"><span class="alNum">${pct(r.success)}</span>${spark(paths[i],colors[i])}</div><div class="alSub">${fmt(r.success)} <span>éxitos simulados</span></div></button>`;
+      }).join('');
+      const p=paths[idx], target=100*MC_PATHS_DATA[keys[idx]].pOk;
+      const margin=Math.max(.1,...p.map(v=>Math.abs(v-target)));
+      const extent=Math.ceil(margin*10)/10;
+      const X=j=>65+j*550/(steps.length-1), Y=v=>128-98*(v-target)/extent;
+      const points=p.map((v,j)=>X(j)+','+Y(v)).join(' ');
+      const pretty=v=>v>=1e6?'1 M':v>=1000?v/1000+' k':v;
+      const chart=`<svg class="alChart" role="img" aria-label="Frecuencia de éxito en cada corte de la simulación" viewBox="0 0 650 276">
+      <defs><linearGradient id="aqua" x2="0" y2="1"><stop stop-color="#00aaff" stop-opacity=".35"/><stop offset="1" stop-color="#00aaff" stop-opacity=".01"/></linearGradient></defs>
+      ${[-1,-.5,0,.5,1].map(d=>`<path d="M65 ${128+d*98}h550" stroke="${d?'#c3d7ea':'#657aa8'}" stroke-dasharray="${d?'2 4':'8 5'}"/><text x="55" y="${133+d*98}" text-anchor="end" fill="#4a6681" font-size="14">${(target-d*extent).toFixed(1)}%</text>`).join('')}
+      <polygon points="65,226 ${points} 615,226" fill="url(#aqua)"/>
+      <polyline class="alDraw" points="${points}" pathLength="1" fill="none" stroke="#087dd5" stroke-width="3.5" stroke-linejoin="round"/>
+      ${p.map((v,j)=>`<circle cx="${X(j)}" cy="${Y(v)}" r="5" stroke="white" stroke-width="2" fill="#087dd5"><title>${fmt(steps[j])} · ${v.toFixed(4)}%</title></circle><text x="${X(j)}" y="254" font-size="15" text-anchor="middle" fill="#486586">${pretty(steps[j])}</text>`).join('')}</svg>`;
+      const r=runAt(idx,n), values=[r.success,r.adjust,r.extra];
+      let pos=0;
+      const ring=values.map((v,i)=>{
+        const arc=100*v/n;
+        const el=`<circle cx="90" cy="90" r="74" pathLength="100" fill="none" stroke="${colors[i]}" stroke-width="17" stroke-dasharray="${arc} ${100-arc}" stroke-dashoffset="${-pos}" transform="rotate(-90 90 90)"/>`;
+        pos+=arc;return el;
+      }).join('');
+      byId('charts').innerHTML=`<article class="alDeep"><div class="alBetween"><h2>Convergencia · ${names[idx]}</h2><span class="alKicker">Objetivo ${target.toFixed(0)} %</span></div><div class="alSub">Porcentaje de éxito según el número de sorteos</div>${chart}<div class="alLine"><span>Desviación final</span><b>${(p[p.length-1]-target).toFixed(4)} pp</b></div><div class="alSub">Línea discontinua = probabilidad configurada · pp = puntos porcentuales.</div></article>
+      <article class="alCard"><h2>Distribución · ${names[idx]}</h2><svg class="alRing" viewBox="0 0 180 180" aria-hidden="true">${ring}<text x="90" y="90" text-anchor="middle" font-size="23" font-weight="700" fill="#112d52">${(100*r.success/n).toFixed(2)}%</text><text x="90" y="110" text-anchor="middle" font-size="12" fill="#446886">Éxito</text></svg>
+      ${values.map((v,i)=>`<div class="alLine"><span>${dot(i)}${['Éxito','Ajuste','Exceso'][i]}</span><span>${fmt(v)}</span><b>${pct(v)}</b></div>`).join('')}</article>`;
+      byId('costChart').innerHTML=[600,3000,10000].map(t=>{
+        const lo=Math.round(15+t/1000*1.4+1.5),hi=Math.round(lo+18+t/1000*1.8);
+        return `<div class="alScale"><span>${fmt(t)}</span><div class="alTrack"><i style="left:${100*lo/70}%;width:${100*(hi-lo)/70}%"></i></div><b>${lo}–${hi} USD</b></div>`;
+      }).join('');
+    }
+    function openCalc(){
+      switchTab(2);selectEngineeringLevel(2);
+      byId('calc-tasks-slider').value='600';byId('calc-local-slider').value='85';
+      recalculateCostsAndResources();
+    }
+    async function readEvidence(input){
+      const out=byId('evidence'), file=input.files[0];
+      if(!file)return;
+      try{
+        if(file.size>2000000)throw Error();
+        const data=JSON.parse(await file.text());
+        if(!Array.isArray(data.casos))throw Error();
+        out.textContent=[data.modo+' · '+data.correctos+'/'+data.total,data.error||'',
+          ...data.casos.slice(0,25).map(c=>[c.id||'Demo',c.estado,'Esperado: '+c.esperado,'Obtenido: '+c.obtenido].join(' | '))].join('\n');
+      }catch{out.textContent='Usa el JSON del piloto A2 o del notebook, de hasta 2 MB.'}
+    }
+
     function seedValue(){
       const field=document.getElementById('seed');
       if(!field.checkValidity() || !field.value) field.value='42';
@@ -1680,7 +1772,7 @@
           btn.classList.toggle("is-active", selected);
         }
         if (line) {
-          line.setAttribute("stroke", selected ? "#107C63" : "#7E947A");
+          line.setAttribute("stroke", selected ? "#007fc2" : "#7E947A");
           line.setAttribute("stroke-width", selected ? "3.5" : "2");
           if (selected) {
             line.setAttribute("stroke-dasharray", "7 7");
@@ -1691,11 +1783,11 @@
           }
         }
         if (box) {
-          box.setAttribute("fill", selected ? "#107C63" : "#E8EFE4");
+          box.setAttribute("fill", selected ? "#007fc2" : "#eaf3fc");
           const texts = box.parentNode.querySelectorAll("text");
-          if (texts[0]) texts[0].setAttribute("fill", selected ? "#FFFFFF" : "#162219");
-          if (texts[1]) texts[1].setAttribute("fill", selected ? "#E3F8F1" : "#394D3F");
-          if (texts[2]) texts[2].setAttribute("fill", selected ? "#C9EFE2" : "#3F5E38");
+          if (texts[0]) texts[0].setAttribute("fill", selected ? "#FFFFFF" : "#132e51");
+          if (texts[1]) texts[1].setAttribute("fill", selected ? "#E3F8F1" : "#344e70");
+          if (texts[2]) texts[2].setAttribute("fill", selected ? "#C9EFE2" : "#244f95");
         }
       });
 
@@ -1782,7 +1874,7 @@
 
       if (centerStatus) {
         centerStatus.textContent = deadlockSimulated ? "DEADLOCK" : "ORDEN OK";
-        centerStatus.setAttribute("fill", deadlockSimulated ? "#845718" : "#0B6752");
+        centerStatus.setAttribute("fill", deadlockSimulated ? "#845718" : "#065d99");
       }
 
       const seatsLayer = document.getElementById("phil-seats-layer");
@@ -1817,12 +1909,12 @@
 
           const held = deadlockSimulated || idx === activePhilosopherIdx;
           const fill = deadlockSimulated ? "#EFE2CA" : (held ? "#CFEBE3" : "#E6EDE2");
-          const stroke = deadlockSimulated ? "#9E6B24" : (held ? "#107C63" : "#6B8A63");
+          const stroke = deadlockSimulated ? "#9E6B24" : (held ? "#007fc2" : "#5084bc");
 
           return `
             <g transform="translate(${tx.toFixed(1)}, ${ty.toFixed(1)})" class="${philPaused ? '' : 'anim-float'}">
               <circle r="13" fill="${fill}" stroke="${stroke}" stroke-width="2" />
-              <text y="3.5" text-anchor="middle" font-size="8.2" font-weight="800" fill="#162219" class="mono">F${idx + 1}</text>
+              <text y="3.5" text-anchor="middle" font-size="8.2" font-weight="800" fill="#132e51" class="mono">F${idx + 1}</text>
             </g>
           `;
         }).join("");
@@ -1832,17 +1924,17 @@
         seatsLayer.innerHTML = PHILOSOPHERS.map((p, idx) => {
           const { x, y } = coords[idx];
           const isTurn = !deadlockSimulated && idx === activePhilosopherIdx;
-          const fill = deadlockSimulated ? "#EFE2CA" : (isTurn ? "#107C63" : "#EAF0E7");
-          const stroke = deadlockSimulated ? "#9E6B24" : (isTurn ? "#0B6752" : "#6B8A63");
-          const labelFill = isTurn ? "#FFFFFF" : "#162219";
-          const subFill = isTurn ? "#D9F5EC" : "#394D3F";
+          const fill = deadlockSimulated ? "#EFE2CA" : (isTurn ? "#007fc2" : "#EAF0E7");
+          const stroke = deadlockSimulated ? "#9E6B24" : (isTurn ? "#065d99" : "#5084bc");
+          const labelFill = isTurn ? "#FFFFFF" : "#132e51";
+          const subFill = isTurn ? "#D9F5EC" : "#344e70";
 
           return `
             <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})" onclick="selectPhilosopherTurn(${idx})" style="cursor: pointer;">
-              ${isTurn ? `<circle r="31" fill="none" stroke="#107C63" stroke-width="2.5" class="anim-ring" />` : ""}
+              ${isTurn ? `<circle r="31" fill="none" stroke="#007fc2" stroke-width="2.5" class="anim-ring" />` : ""}
               <circle r="26" fill="${fill}" stroke="${stroke}" stroke-width="2.2" />
               <g transform="translate(0, -5)">
-                ${getPhilIconSvg(p.icon, isTurn ? "#FFFFFF" : "#162219")}
+                ${getPhilIconSvg(p.icon, isTurn ? "#FFFFFF" : "#132e51")}
               </g>
               <text y="12" text-anchor="middle" font-size="8.5" font-weight="800" fill="${labelFill}" class="mono">${p.id}</text>
               <text y="38" text-anchor="middle" font-size="8" font-weight="700" fill="${subFill}">${p.rolePlain}</text>
@@ -1862,7 +1954,7 @@
               <div style="display: flex; align-items: center; gap: 0.6rem; min-width: 0;">
                 <span class="phil-badge-icon ${(!philPaused && isTurn) ? 'anim-float' : ''}">
                   <svg width="18" height="18" viewBox="-12 -12 24 24" aria-hidden="true">
-                    ${getPhilIconSvg(p.icon, isTurn ? "#107C63" : "#162219")}
+                    ${getPhilIconSvg(p.icon, isTurn ? "#007fc2" : "#132e51")}
                   </svg>
                 </span>
                 <div style="min-width: 0;">
@@ -1971,7 +2063,7 @@
     function startPhilosopherTimer(intervalMs = 1700) {
       if (philTimer) clearInterval(philTimer);
       philTimer = setInterval(() => {
-        if (!philPaused && !deadlockSimulated) {
+        if (!byId("panel-1").classList.contains("hidden") && !philPaused && !deadlockSimulated) {
           activePhilosopherIdx = (activePhilosopherIdx + 1) % PHILOSOPHERS.length;
           renderPhilosophersScene();
         }
@@ -2281,9 +2373,9 @@
 
           let fill = "#EAF0E7";
           let stroke = "#7D947A";
-          let t1 = "#3F5E38";
-          let t2 = "#162219";
-          let t3 = "#5A7060";
+          let t1 = "#244f95";
+          let t2 = "#132e51";
+          let t3 = "#536987";
 
           if (isBlockedFinal || isPausedFinal) {
             fill = "#9E6B24";
@@ -2292,14 +2384,14 @@
             t2 = "#FFFFFF";
             t3 = "#FFE8C2";
           } else if (isCur) {
-            fill = "#107C63";
-            stroke = "#0B6752";
+            fill = "#007fc2";
+            stroke = "#065d99";
             t1 = "#E2F7F0";
             t2 = "#FFFFFF";
             t3 = "#CBEFE3";
           } else if (isDone) {
-            fill = "#3F5E38";
-            stroke = "#3F5E38";
+            fill = "#244f95";
+            stroke = "#244f95";
             t1 = "#E2F7F0";
             t2 = "#FFFFFF";
             t3 = "#CBEFE3";
@@ -2328,7 +2420,7 @@
               class="neu-card ${active ? 'is-selected' : ''}"
               style="width: 100%; padding: 0.58rem 0.8rem; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; cursor: pointer;">
               <div style="display: flex; align-items: center; gap: 0.6rem; min-width: 0;">
-                <span class="mono" style="width: 24px; height: 24px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.74rem; font-weight: 800; flex-shrink: 0; background: ${active ? '#107C63' : '#CFD8C9'}; color: ${active ? '#FFFFFF' : '#162219'};">${st.step}</span>
+                <span class="mono" style="width: 24px; height: 24px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.74rem; font-weight: 800; flex-shrink: 0; background: ${active ? '#007fc2' : '#d3e4f8'}; color: ${active ? '#FFFFFF' : '#132e51'};">${st.step}</span>
                 <div style="min-width: 0;">
                   <div style="font-size: 0.82rem; font-weight: 800; color: var(--teds-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${st.title}</div>
                   <div class="mono" style="font-size: 0.67rem; color: var(--teds-ink-muted);">${st.shortCode} · ${st.outSchema}</div>
@@ -2673,15 +2765,15 @@
           btn.classList.toggle("is-active", selected);
         }
         if (line) {
-          line.setAttribute("stroke", selected ? "#107C63" : "#7E947A");
+          line.setAttribute("stroke", selected ? "#007fc2" : "#7E947A");
           line.setAttribute("stroke-width", selected ? "3.5" : "2");
           line.setAttribute("stroke-dasharray", selected ? "" : "4 3");
         }
         if (box) {
-          box.setAttribute("fill", selected ? "#107C63" : "#E8EFE4");
+          box.setAttribute("fill", selected ? "#007fc2" : "#eaf3fc");
           const texts = box.parentNode.querySelectorAll("text");
-          if (texts[0]) texts[0].setAttribute("fill", selected ? "#FFFFFF" : "#162219");
-          if (texts[1]) texts[1].setAttribute("fill", selected ? "#DCF5ED" : "#394D3F");
+          if (texts[0]) texts[0].setAttribute("fill", selected ? "#FFFFFF" : "#132e51");
+          if (texts[1]) texts[1].setAttribute("fill", selected ? "#DCF5ED" : "#344e70");
         }
       });
 
@@ -2819,6 +2911,7 @@
       startGlobalSimulationTimer();
       selectEngineeringLevel(1);
       selectMcPath("local");
+      dashboard(1,1000000);
     });
   </script>
 </body>

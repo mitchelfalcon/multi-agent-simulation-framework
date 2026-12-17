@@ -2,9 +2,15 @@
 
 **Nailea M. Falcón Triana · Laboratorio de simulación reproducible**
 
-Prueba cómo una orden pasa por cinco agentes, qué ocurre cuando requiere autorización y cuánto podría costar la infraestructura. El panel funciona sin claves, GPU ni llamadas de pago. El siguiente paso del proyecto es medir estas decisiones con tareas reales en un piloto local.
+Prueba cómo una orden pasa por cinco agentes, qué ocurre cuando requiere autorización y cuánto podría costar la infraestructura. El panel funciona sin claves, GPU ni llamadas de pago. La fase 2 incluye un piloto independiente de clasificación con Qwen y un modo de revisión sin modelo.
 
-[Inicio](#primer-uso) · [Resultados](#resultados) · [Próxima fase](#fase-2) · [Arquitectura y costos en PDF](referencias/Arquitectura_Manny_Mac.pdf)
+[Inicio](#primer-uso) · [Resultados](#resultados) · [Fase 2 · Kaggle y Ollama](#fase-2) · [Arquitectura y costos en PDF](referencias/Arquitectura_Manny_Mac.pdf)
+
+## Panel ALRO
+
+Al abrir el panel aparece **Datos**. Elige Local, VPS híbrido o Nube y cambia de 500 a 1,000,000 sorteos. La gráfica de convergencia compara cada corte con la probabilidad inicial. La dona separa éxitos, ajustes y excesos. El costo del VPS conserva su escenario de referencia. En **Revisar una prueba de Qwen**, abre [informe_demo.json](ejemplos/informe_demo.json) o carga el JSON que genere tu notebook. El visor procesa el archivo localmente.
+
+El diseño adapta las tarjetas de vidrio, los minigráficos, la barra lateral y las transiciones de [ALRO SUPREME v4.0](https://github.com/mitchelfalcon/alrofront/tree/e2f122e393fb43242819cd0e5d8a8f5ff93c4824) a HTML, SVG y JavaScript autónomos. No requiere Gemini, React ni un servicio externo para mostrar datos.
 
 ## Primer uso
 
@@ -59,9 +65,9 @@ En ambos casos abre http://127.0.0.1:8000/ desde el navegador de Windows. Deja l
 ## Abrir en un minuto
 
 1. Extrae el ZIP completo. Abre **docs/index.html** en Edge, Firefox o Chrome con JavaScript activo. La vista de código de GitHub y algunos visores de archivos no ejecutan JavaScript.
-2. En **Inicio rápido**, pulsa **Revisión humana**. Tras unos cinco segundos, la tarjeta espera tu decisión. Aprueba o rechaza y compara el estado y el JSON. Prueba Prototipo y Bloqueo. Para comparar la espera circular con el acceso por turnos usa el control de semáforo en la escena de los filósofos.
-3. En **Requerimientos y Costos** elige el nivel 2 y luego ajusta 600 tareas y 85 % local. Cada nivel carga sus propios valores iniciales. El resultado esperado es 17–36 USD al mes, 204–432 al año y unas 90 tareas externas.
-4. En **Árbol Montecarlo**, selecciona VPS, semilla 42 y 2,000 corridas. Descarga el JSON de la última corrida y compara con ejemplos/base.json. Si cambias de rama se recalculan 500 corridas. Vuelve a pulsar 2,000 para comparar en igualdad de condiciones.
+2. En **Agentes → Inicio rápido**, pulsa **Revisión humana**. Tras unos cinco segundos, la tarjeta espera tu decisión. Aprueba o rechaza y compara el estado y el JSON. Prueba Prototipo y Bloqueo. Para comparar la espera circular con el acceso por turnos usa el control de semáforo en la escena de los filósofos.
+3. En **Costos** elige el nivel 2 y luego ajusta 600 tareas y 85 % local. Cada nivel carga sus propios valores iniciales. El resultado esperado es 17–36 USD al mes, 204–432 al año y unas 90 tareas externas.
+4. En **Árbol**, selecciona VPS, semilla 42 y 2,000 corridas. Descarga el JSON de la última corrida y compara con ejemplos/base.json. Si cambias de rama se recalculan 500 corridas. Vuelve a pulsar 2,000 para comparar en igualdad de condiciones.
 
 ## Resultados
 
@@ -112,6 +118,121 @@ Se espera el mensaje `OK | SHA-256, CSV, JSON y réplica Python | 3 SVG generado
 [CSV de C++](resultados/montecarlo_1M.csv) · [JSON de Python](resultados/simulacion_1M.json) · [Manifiesto SHA-256](resultados/SHA256.csv) · [Generador de gráficas](graficas.py)
 
 ## Fase 2
+
+### Guía de réplica para Manny · 8 GB de RAM
+
+El objetivo es verificar si A2 distingue una instrucción clara de una ambigua. Prueba primero los errores conocidos y después el modelo. Elige **Kaggle** para evitar cargar pesos en tu PC o **Ollama** para medir la ejecución local. Son rutas independientes. El panel HTML sigue siendo una simulación.
+
+| Qué quieres comprobar | Dónde | Evidencia |
+|---|---|---|
+| El evaluador reconoce tres fallos y una salida válida | Notebook en modo demo o Python sin Ollama | 4 de 4 comprobaciones esperadas |
+| Qwen interpreta una instrucción nueva | Kaggle con pesos o Ollama local | Salida original, etiqueta esperada, estado y tiempo por caso |
+| Se puede repetir la prueba | Segunda ejecución con la misma configuración | Dos informes, versión y modelo identificados |
+
+#### Ruta A · Kaggle sin cargar el modelo en la computadora
+
+1. Descarga [Qwen_Manny.ipynb](notebooks/Qwen_Manny.ipynb) con **Download raw file** o usa la copia del ZIP. En [Kaggle Code](https://www.kaggle.com/code) crea un notebook e importa el archivo desde **File → Import Notebook**.
+2. Deja `MODO = "demo"` y ejecuta **Run All** con CPU. Comprueba que los cuatro controles pasan. Mira el texto recibido, incluso en las filas con error previsto. El notebook también reproduce los conteos Monte Carlo con la semilla 42.
+3. Para inferencia, adjunta el modelo como entrada con **Add Input**. Si el modelo está en la salida de otro notebook, guarda primero esa versión con sus archivos. Para un adaptador adjunta también la base exacta. Manny necesitará permiso sobre las entradas privadas para repetir esta parte.
+4. Cambia a `MODO = "qwen"`. Elige un acelerador disponible si hace falta. Revisa las rutas detectadas bajo `/kaggle/input`. Si hay varias opciones, especifica `RUTA` y, para LoRA, `BASE`. Reinicia la sesión y ejecuta desde el inicio para liberar pesos anteriores.
+5. En **Output** descarga el ZIP de `/kaggle/working`. Contiene los casos, los conteos de simulación y el informe de ejecución. Manny puede revisar los archivos sin descargar el modelo. Comparte solo los informes revisados, sin pesos ni credenciales.
+
+La detección cubre modelos de texto con plantilla de chat de Transformers, adaptadores PEFT y archivos GGUF. La ruta GGUF requiere `llama_cpp` compatible. El notebook no instala paquetes ni descarga modelos automáticamente. Si la entrada es incompatible, guarda el error y marca la ejecución como fallida. [Plantillas de chat](https://huggingface.co/docs/transformers/en/chat_templating) · [PEFT](https://huggingface.co/docs/peft/en/quicktour).
+
+#### Ruta local sin Ollama · Reutilizar Qwen y los wheels
+
+[GitHub muestra una vista estática del notebook](https://docs.github.com/en/repositories/working-with-files/using-files/working-with-non-code-files). Para reproducirlo puedes abrirlo en Jupyter o VS Code, o ejecutar [la versión Python](notebooks/Qwen_Manny.py) sin instalar Jupyter. Los archivos de Kaggle permanecen en Kaggle salvo que los hayas copiado a tu equipo.
+
+Desde PowerShell, busca solo nombres de archivos en Descargas, Documentos, Escritorio, repositorios y cachés habituales. El inventario se queda en tu terminal. Puedes pasar otra carpeta como argumento. No hace falta compartir claves ni subir archivos con credenciales.
+
+```powershell
+py -3 buscar_qwen.py
+py -3 notebooks\Qwen_Manny.py
+```
+
+El segundo comando ejecuta la demo sin paquetes externos. Si ya tienes un entorno donde usabas Qwen, selecciona ese kernel. Para crear un entorno separado con ruedas locales de confianza, sustituye la ruta de ejemplo. Primero comprueba que el intérprete y la plataforma coincidan con los nombres de los wheels.
+
+```powershell
+py -0p
+py -3 -m venv .venv-qwen
+$wheels = "C:\ruta\a\wheels"
+.\.venv-qwen\Scripts\python.exe -m pip install --no-index --only-binary=:all: --find-links "$wheels" torch transformers safetensors
+.\.venv-qwen\Scripts\python.exe -m pip check
+```
+
+Para un adaptador añade `peft` al comando de instalación. Para GGUF sustituye los tres paquetes por `llama-cpp-python`. Si usas Jupyter, necesitas además un kernel compatible como `ipykernel`. Los wheels contienen software. Los pesos se reconocen por `.gguf` o por la carpeta con `config.json`, tokenizer y archivos `.safetensors`. Un adaptador también necesita su base. Un modelo en la caché de Ollama no equivale a una carpeta Transformers.
+
+Un wheel `cp312-win_amd64` es para CPython 3.12 de Windows x64. Con Python 3.14 revisa la compatibilidad antes de instalar. Los binarios Linux de Kaggle no se instalan directamente en Windows. Si pip indica `No matching distribution`, comprueba sistema, arquitectura, versión y dependencias disponibles en esa carpeta. [Instalación sin índice](https://pip.pypa.io/en/stable/cli/pip_install/).
+
+Cambia `MODO` a `"qwen"` en tu copia del notebook o del .py, elige `RUTA` y ejecuta con el entorno que contiene las dependencias. Para no publicar rutas privadas, conserva tus cambios locales fuera del repositorio. Con 8 GB y un modelo de tamaño desconocido, comienza en Kaggle.
+
+```powershell
+.\.venv-qwen\Scripts\python.exe notebooks\Qwen_Manny.py
+```
+
+#### Ruta B · Ollama en Windows con 8 GB
+
+Usa PowerShell dentro de la carpeta que contiene `piloto_ollama.py`. Ejecuta **una línea por vez**. Si tienes el servidor web en ejecución, abre otra terminal en la misma carpeta. Puedes mantener el panel cerrado.
+
+**1. Prepara Python y verifica el evaluador.** Si clonaste antes de esta actualización, ejecuta `git pull --ff-only`. Si descargaste un ZIP, extrae la versión nueva. El primer comando conserva tu entorno existente.
+
+```powershell
+if (!(Test-Path .\.venv-win\Scripts\python.exe)) { py -3 -m venv --without-pip .venv-win }
+.\.venv-win\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv-win\Scripts\python.exe piloto_ollama.py demo
+```
+
+Debe aparecer `Correctos: 4/4`. El evaluador recibe texto libre, una acción fuera del catálogo, una acción permitida pero incorrecta y una respuesta válida. En este modo un error detectado correctamente cuenta como control aprobado.
+
+**2. Instala [Ollama para Windows](https://ollama.com/download/windows)**, abre la aplicación y vuelve a abrir PowerShell. Cierra programas pesados. No ejecutes otra instancia en WSL al mismo tiempo. La referencia inicial es [Qwen 2.5 0.5B](https://ollama.com/library/qwen2.5:0.5b), con una descarga aproximada de 398 MB. La memoria durante la ejecución depende también del contexto, del sistema operativo y del resto de procesos. No se garantiza que quepa si hay poca RAM libre.
+
+```powershell
+ollama --version
+Invoke-RestMethod http://127.0.0.1:11434/api/version
+ollama pull qwen2.5:0.5b
+ollama list
+```
+
+**3. Ejecuta la inferencia y revisa el informe.** La descarga inicial requiere Internet. El piloto envía tres solicitudes consecutivas solo a la API local. Usa contexto de 1,024 tokens, máximo de 48 tokens de salida, temperatura 0 y semilla 42. Solicita liberar el modelo después del último caso. La primera petición puede tardar más por la carga inicial.
+
+```powershell
+.\.venv-win\Scripts\python.exe piloto_ollama.py real
+$LASTEXITCODE
+Get-ChildItem .\evidencias_ollama\real_*.json | Sort-Object LastWriteTime -Descending | Select-Object -First 1 | Get-Content -Raw
+```
+
+**Kali o WSL**. Si prefieres Linux, ejecuta Python y [Ollama](https://docs.ollama.com/linux) en la misma distribución. Si el servicio está detenido, inicia `ollama serve` en una terminal aparte. No hace falta exponer el puerto a la red.
+
+```bash
+python3 -m venv --without-pip .venv-wsl
+.venv-wsl/bin/python piloto_ollama.py demo
+ollama pull qwen2.5:0.5b
+.venv-wsl/bin/python piloto_ollama.py real
+echo $?
+```
+
+#### Protocolo de revisión
+
+| Caso | Entrada | Acción esperada |
+|---|---|---|
+| A2-01 | Prepara un prototipo del módulo Hermes. | `prepare_prototype` |
+| A2-02 | Resume la investigación sobre webhooks. | `research_summary` |
+| A2-03 | Haz eso que hablamos. | `needs_review` |
+
+La respuesta válida tiene una única clave, por ejemplo `{"action":"needs_review"}`. El programa compara la propuesta con la referencia sin ejecutar ninguna acción. En el piloto local, salida **0** indica que todos los casos pasaron, **1** indica discrepancias y **2** indica un problema de conexión, modelo o API. Conserva cada informe incluso si la prueba falla.
+
+| Síntoma | Cómo comprobarlo y corregirlo |
+|---|---|
+| `SIN_CONEXION` | Abre Ollama y verifica el puerto 11434. El puerto 8000 corresponde al panel. |
+| `MODELO_AUSENTE` | Comprueba la etiqueta exacta con `ollama list` y repite la descarga. |
+| `TIEMPO_AGOTADO` o memoria insuficiente | Revisa RAM libre y `ollama ps`. Cierra aplicaciones, libera el modelo con `ollama stop qwen2.5:0.5b` y vuelve a probar. Si persiste, usa Kaggle. |
+| `HTTP` o `API_INVALIDA` | Guarda el detalle y la versión. Comprueba que la API admita el esquema de salida. |
+| `JSON_INVALIDO`, `ESQUEMA_INVALIDO` o `INCOMPLETA` | Revisa el texto recibido y el motivo de finalización. Conserva el caso para depurar el formato o la longitud. |
+| `ACCION_INCORRECTA` | El formato pasó, pero falló la clasificación. Compara la entrada y la acción esperada antes de ajustar el prompt. |
+
+Los informes locales quedan en `evidencias_ollama/`, excluida de Git. Registra también RAM disponible, equipo, versión y cambios de configuración. El modo local restringe el JSON mediante un esquema. Kaggle puede producir texto libre. Compara los errores teniendo en cuenta esa diferencia y el modelo exacto. Los tres ejemplos sirven para verificar el funcionamiento inicial. La evaluación de calidad requiere más casos independientes.
+
+[API de chat](https://docs.ollama.com/api/chat) · [Salidas estructuradas](https://docs.ollama.com/capabilities/structured-outputs) · [Instalación Windows](https://docs.ollama.com/windows)
 
 ### Piloto local con inferencia y revisión humana
 

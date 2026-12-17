@@ -44,3 +44,21 @@ for (const row of JSON.parse(fs.readFileSync(__dirname+'/../ejemplos/base.json')
  assert.deepEqual(JSON.parse(JSON.stringify(actual)),row);
 }
 run('toggleGlobalSimulation(); restartGlobalSimulation(); stepGlobalScene(); selectPhilosopherTurn(2); stepPhilosopherManual(); togglePhilosopherMotion(); selectEngineeringLevel("all"); resetJourneyStep()');
+run("switchTab(0)");
+for(const n of [500,2000,10000,100000,1000000]){
+ for(let i=0;i<3;i++){
+  run('dashboard('+i+','+n+')');
+  assert(!/NaN|undefined/.test(nodes.charts.innerHTML));
+  assert.match(nodes.charts.innerHTML,/Convergencia/);
+ }
+}
+assert.match(nodes.kpis.innerHTML,/91.0230%/);
+assert.match(nodes.costChart.innerHTML,/17–36 USD/);
+run("openCalc()");
+assert.match(nodes['calc-cost-output'].textContent,/17.*36/);
+ctx.file={files:[{size:1000,text:async()=>fs.readFileSync(__dirname+'/../ejemplos/informe_demo.json','utf8')}]};
+run("readEvidence(file)").then(()=>{
+ assert.match(nodes.evidence.textContent,/JSON_INVALIDO/);
+ assert.match(nodes.evidence.textContent,/4\/4/);
+ console.log('OK · ALRO, 15 combinaciones y visor JSON');
+});

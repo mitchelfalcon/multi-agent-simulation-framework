@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="410" viewBox="0 0 1000 410">
+<title>Resultados por arquitectura</title><desc>1 000 000 de sorteos por perfil   /   Semilla 42   /   Cada barra representa el 100 %</desc>
+<rect x="0" y="0" width="1000" height="410" fill="#EAF0F7" rx="22"/>
+<rect x="36" y="107" width="934" height="275" fill="#D4DEEA" rx="18"/>
+<rect x="30" y="101" width="934" height="275" fill="#FFFFFF" rx="18"/>
+<text x="42" y="46" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="29" font-weight="700" fill="#112C48">Resultados por arquitectura</text>
+<text x="42" y="77" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="400" fill="#435C74">1 000 000 de sorteos por perfil   /   Semilla 42   /   Cada barra representa el 100 %</text>
+<text x="630" y="147" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776C">Éxito</text>
+<text x="755" y="147" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" fill="#3155C4">Ajuste</text>
+<text x="880" y="147" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" fill="#AD490B">Exceso</text>
+<text x="54" y="199" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" fill="#112C48">Local</text>
+<rect x="193" y="179" width="292.720365" height="23" fill="#00776C" rx="0"/>
+<text x="630" y="199" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" fill="#00776C">81.9945 %</text>
+<rect x="485.720365" y="179" width="46.547088" height="23" fill="#3155C4" rx="0"/>
+<text x="755" y="199" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" fill="#3155C4">13.0384 %</text>
+<rect x="532.267453" y="179" width="17.732547" height="23" fill="#AD490B" rx="0"/>
+<text x="880" y="199" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" fill="#AD490B">4.9671 %</text>
+<text x="54" y="265" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" fill="#112C48">VPS híbrido</text>
+<rect x="193" y="245" width="324.95211" height="23" fill="#00776C" rx="0"/>
+<text x="630" y="265" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" fill="#00776C">91.0230 %</text>
+<rect x="517.95211" y="245" width="21.367877999999997" height="23" fill="#3155C4" rx="0"/>
+<text x="755" y="265" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" fill="#3155C4">5.9854 %</text>
+<rect x="539.319988" y="245" width="10.680012000000001" height="23" fill="#AD490B" rx="0"/>
+<text x="880" y="265" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" fill="#AD490B">2.9916 %</text>
+<text x="54" y="331" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="700" fill="#112C48">Nube</text>
+<rect x="193" y="311" width="339.267453" height="23" fill="#00776C" rx="0"/>
+<text x="630" y="331" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" fill="#00776C">95.0329 %</text>
+<rect x="532.2674529999999" y="311" width="10.662875999999999" height="23" fill="#3155C4" rx="0"/>
+<text x="755" y="331" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" fill="#3155C4">2.9868 %</text>
+<rect x="542.9303289999999" y="311" width="7.0696710000000005" height="23" fill="#AD490B" rx="0"/>
+<text x="880" y="331" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="700" fill="#AD490B">1.9803 %</text>
+</svg>
